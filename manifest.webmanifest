@@ -1,0 +1,27 @@
+{
+  "name": "IB DP 통합 가이드북",
+  "short_name": "IB DP",
+  "description": "IB DP 과목별 SL·HL 평가 구조, 과목 조합 시뮬레이터, 45점 이수 기준, 체감 난이도, 선배·선생님 인터뷰, IB 용어집",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "ib-dp-guidebook",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#1d2230",
+  "theme_color": "#1d2230",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "과목 조합 시뮬레이터", "short_name": "과목 조합", "url": "./#combo" },
+    { "name": "45점 · 이수 기준", "short_name": "45점", "url": "./#score" },
+    { "name": "선배 · 선생님 인터뷰", "short_name": "인터뷰", "url": "./#voices" },
+    { "name": "IB 용어집", "short_name": "용어집", "url": "./#glossary" }
+  ]
+}
