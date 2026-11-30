@@ -1276,6 +1276,52 @@
   .alumni-card > div { font-size: 14px; }
   .theme-seg button { padding: 6px 11px; font-size: 12.5px; }
 
+  /* 주제별 조언 */
+  .src-link {
+    appearance: none; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+    background: none; border: 0; padding: 6px 0 0; color: var(--muted); text-align: left;
+  }
+  .src-link:hover { color: var(--exam); text-decoration: underline; }
+  .split-head { margin: 20px 0 10px; padding-left: 12px; border-left: 3px solid var(--line); }
+  .split-head.pro { border-left-color: var(--sl); }
+  .split-head.con { border-left-color: var(--ia); }
+  .split-head h3 { margin: 0; font-size: 16px; }
+  .split-head.pro h3 { color: var(--sl); }
+  .split-head.con h3 { color: var(--ia); }
+  .split-head p { margin: 3px 0 0; font-size: 13.5px; color: var(--muted); }
+
+  /* 참고 사이트 */
+  .link-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .link-card {
+    display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--exam);
+    border-radius: 12px; padding: 14px 16px; transition: border-color .12s ease, transform .12s ease;
+  }
+  .link-card:hover { border-color: var(--exam); transform: translateY(-1px); }
+  .link-name { font-size: 15px; font-weight: 800; }
+  .link-name .ext { font-size: 12px; color: var(--muted); }
+  .link-url { font-size: 12px; color: var(--exam); font-weight: 600; word-break: break-all; }
+  .link-desc { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin-top: 2px; }
+
+  /* TOK 프롬프트 */
+  .prompt-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .prompt-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px 13px; font-size: 14px; line-height: 1.55;
+  }
+  .pnum {
+    flex: none; min-width: 24px; height: 24px; border-radius: 7px;
+    background: var(--core-soft, var(--surface)); color: var(--exam);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+  }
+  .credit { font-size: 13px; color: var(--muted); font-weight: 700; }
+
+  @media (max-width: 820px) {
+    .link-grid, .prompt-list { grid-template-columns: 1fr; }
+  }
+
   /* 설치형(standalone) 실행 시 노치·홈 인디케이터 영역 확보 */
   .site-header { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
   .wrap {
@@ -1359,6 +1405,7 @@
           <p class="eyebrow">IB Diploma Programme · 과목별 SL/HL · Core · 실제 인터뷰</p>
           <h1 class="site-title">IB DP 통합 가이드북</h1>
           <p class="site-sub">과목별 SL·HL 평가 구조, 45점 구성과 이수 기준, 그리고 IB 4기 선배·담당 선생님·졸업생의 실제 인터뷰</p>
+          <p class="credit">제작 · 조영제 (포산고 IB DP)</p>
         </button>
         <div class="header-controls">
           <input type="search" class="search-input" id="globalSearch" placeholder="과목·단원·인터뷰 검색..." aria-label="검색" />
@@ -1377,6 +1424,8 @@
           <button type="button" class="nav-pill" data-main-view="difficulty" aria-current="false">체감 난이도</button>
           <button type="button" class="nav-pill" data-main-view="score" aria-current="false">45점 · 이수 기준</button>
           <button type="button" class="nav-pill" data-main-view="voices" aria-current="false">인터뷰</button>
+          <button type="button" class="nav-pill" data-main-view="tips" aria-current="false">주제별 조언</button>
+          <button type="button" class="nav-pill" data-main-view="resources" aria-current="false">자료 · 주제 정하기</button>
           <button type="button" class="nav-pill" data-main-view="glossary" aria-current="false">용어집</button>
         </nav>
         <div class="legend" aria-label="색상 범례">
@@ -1564,6 +1613,48 @@
       <div id="diffBody"></div>
     </section>
 
+    <!-- VIEW 8: TIPS -->
+    <section id="view-tips" hidden>
+      <div class="sec-head" style="margin-top:0">
+        <div class="sec-title-wrap">
+          <h2>주제별 조언</h2>
+          <span class="lvl-pill core">인터뷰 재구성</span>
+        </div>
+        <button class="back-btn" type="button" data-main-view="home">← 평가 구조로</button>
+      </div>
+      <p class="panel-sub">새로 쓴 조언이 아니라, 과목별로 흩어져 있던 선배·선생님의 실제 발언을 주제축으로 다시 묶은 것입니다. 각 카드 아래 버튼을 누르면 원래 과목 화면으로 갑니다.</p>
+      <div class="filter-bar">
+        <span class="filter-label">주제</span>
+        <div class="seg" role="group" aria-label="조언 주제 선택">
+          <button type="button" data-tip-theme="time" aria-pressed="true">시간 관리</button>
+          <button type="button" data-tip-theme="ai" aria-pressed="false">AI 활용</button>
+          <button type="button" data-tip-theme="study" aria-pressed="false">공부법</button>
+          <button type="button" data-tip-theme="choose" aria-pressed="false">과목 선택</button>
+          <button type="button" data-tip-theme="uni" aria-pressed="false">대입 · 진로</button>
+        </div>
+      </div>
+      <div id="tipsBody"></div>
+    </section>
+
+    <!-- VIEW 9: RESOURCES -->
+    <section id="view-resources" hidden>
+      <div class="sec-head" style="margin-top:0">
+        <div class="sec-title-wrap">
+          <h2>참고 자료 · 좋은 주제 정하는 법</h2>
+          <span class="lvl-pill core">공식 자료 링크</span>
+        </div>
+        <button class="back-btn" type="button" data-main-view="home">← 평가 구조로</button>
+      </div>
+      <div class="filter-bar">
+        <span class="filter-label">보기</span>
+        <div class="seg" role="group" aria-label="자료 보기 전환">
+          <button type="button" data-res-tab="topic" aria-pressed="true">주제 정하는 법</button>
+          <button type="button" data-res-tab="sites" aria-pressed="false">참고 사이트</button>
+        </div>
+      </div>
+      <div id="resBody"></div>
+    </section>
+
     <!-- VIEW 7: GLOSSARY -->
     <section id="view-glossary" hidden>
       <div class="sec-head" style="margin-top:0">
@@ -1606,6 +1697,7 @@
 
   <footer>
     <h2>기준과 출처</h2>
+    <p><strong>제작 · 조영제</strong> — 포산고등학교 IB DP 재학생. 인터뷰 진행과 자료 정리, 화면 구성을 직접 했습니다.</p>
     <p>과목별 평가 구조는 2026~2027년 IB DP 시험 세션 기준(과학 2025 개정, 경제 2022 개정, 언어 B 2020 평가 모델, EE 2027 개정 30점 및 현행 34점 기준)으로 정리했습니다. 선배·선생님·졸업생 인터뷰는 학예부 기자활동으로 직접 진행한 인터뷰 기록이며, 개인정보 보호를 위해 이름은 성만 표기했습니다. EA 예시 문항은 저작권 보호를 위해 IB 공식 Command Term과 채점 기준 구조를 본떠 새로 구성한 변형 문항입니다.</p>
     <ul>
       <li>IB DP Assessment Principles &amp; Practices / DP 이수 기준</li>
@@ -2394,19 +2486,19 @@ const CORES = [
   {
     id: 'ee', name: 'EE 소논문', en: 'Extended Essay (Core)', badge: 'Core · A~E 등급', chipCls: 'core',
     summary: '학생이 직접 선택한 주제에 대해 4,000단어 이내의 독립적인 학술 연구 논문을 작성하는 외부평가 과제입니다. TOK 등급과 합산되어 최대 3점의 Core 점수를 부여합니다.',
-    scope: ['교과 심화 경로 (Subject-focused pathway)', '학제간 융합 경로 (Interdisciplinary pathway · 2027 개정)', '지도교사 3회 공식 면담 (Reflection sessions · RPPF 500단어)', '최종 구두 면담 (Viva voce)'],
-    note: '2027년 5월/11월 세션부터 새 EE 평가기준(총 30점 만점, Criterion D 논의·평가 8점 최고 배점)이 적용됩니다. (2026년 11월 세션까지는 구 기준 34점 만점 적용)',
-    kpis: [['4,000단어', '논문 최대 분량'], ['30점 (구 34점)', '채점 만점'], ['A~E', '성적 표기'], ['외부 100%', 'IB 채점관 평가']],
+    scope: ['교과중심 경로 (Subject-focused pathway)', '교과통합 경로 (Interdisciplinary pathway · 2027 개정)', '성찰 및 진도 양식 (RPF · 성찰문 500단어 이내)', '필수 성찰 세션 3회 · 최종 성찰 세션은 최종 인터뷰(Viva voce) 형식'],
+    note: '2027년 시험부터 새 평가기준(총 30점 만점, 기준 D 논의와 평가가 8점으로 최고 배점)이 적용됩니다. 2026년 11월 세션까지는 구 기준 34점 만점입니다. 디플로마를 취득하려면 소논문 성적이 D 이상이어야 합니다. 이 항목은 IB 공식 「소논문 가이드」(2027년 시험부터 적용, 2025년 2월 발행 한국어판)로 확인했습니다.',
+    kpis: [['4,000단어', '논문 최대 분량'], ['30점 (구 34점)', '채점 만점'], ['약 40시간', '권장 연구 시간'], ['D 이상', '디플로마 취득 조건']],
     parts: [
       { phase: 'course', type: 'ext', short: 'EE 본문', name: '독립 연구 소논문 (Extended Essay)',
         durLabel: '분량', dur: '최대 4,000단어', durNote: '권장 연구 시간 40시간', marks: 26, weight: 87,
         what: ['명확하고 초점이 좁혀진 연구 질문(Research Question)을 세워 1차·2차 자료나 실험으로 탐구합니다.', '서론, 방법론, 본론 분석, 논의·평가, 결론, 참고문헌(Bibliography)으로 학술 논문 형식을 갖춥니다.', '2027 개정 기준 Criterion A~D(총 26점)가 논문 본문에서 평가됩니다.'],
-        criteria: [['A 연구 틀 (Framework for the essay)', 6], ['B 지식·이해 (Knowledge and understanding)', 6], ['C 분석·논지 (Analysis and line of argument)', 6], ['D 논의·평가 (Discussion and evaluation)', 8]],
+        criteria: [['A 소논문의 프레임워크 — 연구 질문·연구 방법·구성', 6], ['B 지식과 이해 — 지식·용어·개념', 6], ['C 분석과 논거', 6], ['D 논의와 평가', 8]],
         tip: '2027 개정 루브릭에서는 Criterion D(논의와 평가)가 8점으로 가장 비중이 높습니다. 한계점과 대안적 해석을 깊이 다루세요.' },
-      { phase: 'course', type: 'ext', short: 'RPF 성찰', name: '연구 계획 및 진행 성찰 양식 (RPF / RPPF · Viva voce)',
-        durLabel: '분량', dur: '최대 500단어', durNote: '공식 면담 3회 기록', marks: 4, weight: 13,
-        what: ['지도교사(Supervisor)와 초기·중간·최종(Viva voce) 총 3회의 공식 성찰 세션을 진행합니다.', '연구 과정 중 연구 질문 수정, 자료 한계 극복, 의사결정 근거를 500단어 이내로 기록해 제출합니다.', 'Criterion E(성찰 · 4점, 구 기준 6점)로 평가됩니다.'],
-        criteria: [['E 성찰 (Reflection · 2027 기준)', 4]],
+      { phase: 'course', type: 'ext', short: 'RPF 성찰', name: '성찰 및 진도 양식 (Reflections and Progress Form · RPF)',
+        durLabel: '분량', dur: '최대 500단어', durNote: '필수 성찰 세션 3회 · 지도 시간 3~5시간', marks: 4, weight: 13,
+        what: ['지도교사(Supervisor)와 총 3회의 필수 성찰 세션을 진행하며, 세 번째 최종 성찰 세션은 최종 인터뷰(Viva voce) 형식입니다.', '연구 과정에서의 경험과 통찰, 배운 기능을 다른 맥락에 어떻게 쓸 수 있는지, 관점 변화가 의사결정에 미친 영향을 500단어 이내로 씁니다.', '평가 기준 A~D는 소논문 본문에, 기준 E(성찰 · 4점)는 RPF의 성찰문에만 적용됩니다.'],
+        criteria: [['E 성찰 (Reflection · RPF 성찰문)', 4]],
         tip: '단순 일정 요약이 아니라 "어떤 난관 때문에 연구 방향을 어떻게 바꿨는지" 지적 성장 과정을 구체적으로 적어야 합니다.' }
     ],
     extraType: 'tok-ee',
@@ -2894,12 +2986,12 @@ const GLOSSARY = [
   { cat: 'Core (TOK·EE·CAS)', ko: '지식이론', en: 'Theory of Knowledge (TOK)', desc: '"우리가 아는 것을 어떻게 아는가"를 다루는 Core 과목. 지식전시회와 에세이로 A~E 등급을 받습니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '지식 영역', en: 'Areas of Knowledge (AOK)', desc: 'TOK에서 지식을 분류하는 다섯 영역: 역사, 인문과학, 자연과학, 예술, 수학.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '핵심 주제 / 선택 주제', en: 'Core theme / Optional themes', desc: '핵심 주제는 "지식과 아는 이(Knowledge and the knower)", 선택 주제는 기술·언어·정치·종교·토착사회 중에서 고릅니다.' },
-  { cat: 'Core (TOK·EE·CAS)', ko: '지식전시회', en: 'TOK Exhibition', desc: '35개 IA 프롬프트 중 하나를 골라 실제 오브젝트 3개로 연결해 설명하는 과제. 해설 합계 950단어 이내입니다.' },
+  { cat: 'Core (TOK·EE·CAS)', ko: '지식전시회', en: 'TOK Exhibition', desc: '35개 IA 프롬프트 중 하나를 골라 실제 오브젝트 3개로 연결해 설명하는 과제. 해설 합계 950단어 이내입니다. 프롬프트 전체 목록은 TOK 상세 화면에 있습니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '지정 제목', en: 'Prescribed Titles (PT)', desc: 'IB가 세션마다 발표하는 TOK 에세이 제목 6개. 이 중 하나를 골라 1,600단어 이내로 씁니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '소논문', en: 'Extended Essay (EE)', desc: '본인이 고른 주제로 쓰는 4,000단어 이내의 독립 연구 논문. 외부 채점관이 채점합니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '연구 질문', en: 'Research Question (RQ)', desc: 'EE와 IA의 출발점이 되는 질문. 예·아니오로 끝나지 않고 범위가 좁을수록 좋습니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '지도교사', en: 'Supervisor', desc: 'EE 작성을 지도하는 교사. 공식 성찰 면담 3회를 함께 진행합니다.' },
-  { cat: 'Core (TOK·EE·CAS)', ko: '성찰 양식', en: 'RPPF (Reflections on Planning and Progress Form)', desc: 'EE 진행 과정의 성찰을 500단어 이내로 기록해 제출하는 양식입니다.' },
+  { cat: 'Core (TOK·EE·CAS)', ko: '성찰 및 진도 양식', en: 'RPF (Reflections and Progress Form)', desc: 'EE 성찰문 500단어 이내를 기록해 제출하는 양식입니다. 2027년 시험부터 쓰이는 이름이며, 그 이전에는 RPPF로 불렸습니다. 평가 기준 E는 이 성찰문에만 적용됩니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '최종 구두 면담', en: 'Viva voce', desc: 'EE 제출 후 지도교사와 진행하는 마지막 성찰 면담입니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '창의·활동·봉사', en: 'Creativity, Activity, Service (CAS)', desc: '18개월간 이어가는 필수 이수 요건. 점수는 없지만 미이수 시 디플로마를 받을 수 없습니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '학습 성과', en: 'Learning Outcome (LO)', desc: 'CAS에서 달성을 입증해야 하는 7가지 항목. 각각 최소 1회 이상 증거를 남겨야 합니다.' },
@@ -3041,6 +3133,153 @@ const DIFFICULTY = {
     prep: { q: '방대한 양의 과제물이 있기 때문에 자기관리 능력, 스케줄 관리 능력, 꾸준한 학습 마음가짐이 있어야 합니다. 영어 실력이 중요하니 1학년 겨울방학 때 영어 공부를 하세요.', who: '김○○ 선생님' }
   }
 };
+
+
+/* ==========================================================================
+   TOK 지식전시회 IA 프롬프트 35개 (공식 목록)
+========================================================================== */
+const TOK_PROMPTS = [
+  '지식으로 간주되는 것은 무엇인가?',
+  '어떤 유형의 지식은 다른 유형의 지식보다 더 유용한가?',
+  '지식의 어떤 특성이 신뢰성에 영향을 미치는가?',
+  '우리가 주장을 의심하는 근거는 무엇인가?',
+  '주장에 대한 좋은 근거는 무엇인가?',
+  '우리가 지식을 정리하거나 분류하는 방식은 우리가 아는 것에 어떤 영향을 미치는가?',
+  '지식을 보유한 것과 보유하지 않는 것의 결과는 무엇인가?',
+  '확실성은 어느 정도까지 이룰 수 있는가?',
+  '특정 유형의 지식은 다른 지식보다 해석의 범위가 좁은가?',
+  '지식의 전파 또는 전달로 어떤 도전과제가 발생하는가?',
+  '새로운 지식은 기존의 가치나 믿음을 변화시키는가?',
+  '지식 생산에 있어 편견은 불가피한 것인가?',
+  '현재의 지식이 과거의 지식을 바탕으로 개선되었다는 것을 어떻게 알 수 있는가?',
+  '어떤 지식은 특정 지식공동체에 한해서만 공유되는가?',
+  '지식 추구에 어떤 제약 조건이 있는가?',
+  '어떤 지식은 윤리적 이유로 인해 추구해서는 안 되는가?',
+  '우리는 왜 지식을 추구하는가?',
+  '알 수 없는 것도 있는가?',
+  '어떤 것이 주장에 대한 정당한 근거가 되는가?',
+  '개인적 경험과 지식 사이에는 어떤 관계가 있는가?',
+  '지식과 문화 사이에는 어떤 관계가 있는가?',
+  '지식의 소비나 습득에 영향을 미치는 데 전문가들은 어떤 역할을 하는가?',
+  '지식의 생산이나 습득에서 물질적 도구는 얼마나 중요한가?',
+  '지식이 제시되는 문맥은 그 지식이 수용되든지 아니면 또는 거부되든지에 어떤 영향을 미칠 수 있는가?',
+  '지식, 믿음, 의견은 서로 어떻게 구분할 수 있는가?',
+  '우리의 지식은 다른 아는 자와의 상호작용에 의해 결정되는가?',
+  '모든 지식은 이를 아는 사람들에게 윤리적 의무를 부과하는가?',
+  '지식의 생산이나 습득에는 어느 정도의 객관성이 있을 수 있는가?',
+  '지식의 소유자는 누구인가?',
+  '세상에 대한 지식을 생산함에 있어 상상력은 어떤 역할을 하는가?',
+  '증거가 적절한 시기를 어떻게 판단할 수 있는가?',
+  '좋은 설명을 만드는 것은 무엇인가?',
+  '현재의 지식은 그 역사적 발전을 통해 어떻게 형성되었나?',
+  '우리의 가치는 지식 습득에 어떤 방식으로 영향을 미치는가?',
+  '가치는 지식 생산에 어떤 방식으로 영향을 미치는가?'
+];
+
+/* ==========================================================================
+   주제별 조언 — 기존 인터뷰를 주제축으로 재배열 (새로 쓴 조언 없음)
+   refs: [INTERVIEWS 키, 인덱스]  /  quotes: 한 문장 답변·1학년 조언·졸업생에서 인용
+========================================================================== */
+const TIP_THEMES = [
+  {
+    id: 'time', title: '시간 관리와 과제', icon: '⏱',
+    lead: '과제를 미루지 말라는 말은 1학년이 가장 많이 듣고 가장 안 듣는 조언입니다. 먼저 겪은 사람들이 같은 말을 어떻게 하는지 모아 두었습니다.',
+    refs: [['math-hl', 3], ['math-hl', 9], ['theatre-sl', 9], ['chem-hl', 1]],
+    quotes: [
+      { text: '오늘이 가장 한가한 날입니다. 학년이 올라갈수록 IA, EE, 과제 등이 기하급수적으로 늘어납니다. 가능한 한 받은 일은 바로바로 끝내는 습관을 들이는 것을 가장 추천합니다.', who: '채○○ 선배', tag: '물리학 HL' },
+      { text: '과제량이 엄청나게 많고 외부평가와 내신을 다 챙기기 어렵지만, 배우는 질이 높습니다.', who: '정○○ 선배', tag: '경제 HL' },
+      { text: '2학년 때도 자기관리를 해서 헤이해지지 않게 관리하세요. 다만 너무 힘들 정도로 몰아치지는 말고요.', who: '안○○ 선배', tag: '역사 HL' },
+      { text: '잠을 많이 자고, 물을 많이 마시고, 삶에서 꾸준한 즐거움을 찾을 필요가 있습니다.', who: '박○○ 선배', tag: '수학 AA HL' }
+    ]
+  },
+  {
+    id: 'ai', title: 'AI를 어디까지 쓸 것인가', icon: '⚖',
+    lead: '이 주제는 선배와 선생님의 의견이 갈립니다. 한쪽으로 정리하지 않고 양쪽을 그대로 두었습니다. 공통점을 찾는다면 "이해하려고 쓰는 것"과 "답을 받아오는 것"의 구분입니다.',
+    split: true,
+    refs: [['math-sl', 3], ['chem-hl', 1], ['physics-hl', 3], ['englishb-hl', 2], ['langlit-hl', 6], ['biology-hl', 8]],
+    quotes: []
+  },
+  {
+    id: 'study', title: '공부법', icon: '✎',
+    lead: '과목은 달라도 반복되는 말이 있습니다. 수업 시간 안에 이해를 끝낼 것, 그리고 개념을 자기 손으로 다시 정리할 것입니다.',
+    refs: [['physics-hl', 2], ['biology-hl', 1], ['chem-sl', 2], ['history-hl', 0], ['englishb-sl', 1], ['biology-sl', 0], ['biology-hl', 6]],
+    quotes: []
+  },
+  {
+    id: 'choose', title: '과목 선택', icon: '⌥',
+    lead: '문이과로 가르지 말라는 말과, 진로를 기준으로 삼으라는 말이 가장 자주 나옵니다. 과목 조합 화면과 함께 보면 도움이 됩니다.',
+    refs: [['math-hl', 4], ['math-hl', 6], ['chem-sl', 6], ['chem-hl', 0], ['history-hl', 6], ['theatre-sl', 5], ['biology-hl', 5], ['physics-sl', 6], ['economics-sl', 0], ['history-sl', 5]],
+    quotes: []
+  },
+  {
+    id: 'uni', title: '대입과 진로', icon: '◎',
+    lead: 'IB 생기부가 대입에서 어떻게 작용했는지에 대한 재학생·졸업생·선생님의 관찰입니다. 개인 경험이므로 일반화하기보다 참고로 읽으세요.',
+    refs: [['tok', 6], ['cas', 4], ['chem-hl', 3], ['economics-hl', 5]],
+    quotes: [
+      { text: 'EE와 CAS를 열심히 해서 생기부를 채우세요. 미래에 어떤 일이 있을지 모르니 IB 점수를 잘 받도록 노력하세요.', who: '김○○ 졸업생', tag: '경희대 체육학과 재학' },
+      { text: 'IA나 EE로 단련된 자료 해석 능력이 유용하게 쓰입니다. 외국 자료나 익숙하지 않은 문헌을 미리 접해 본 경험이 있어 보다 쉽게 과제의 뼈대를 잡을 수 있습니다.', who: '김○○ 졸업생', tag: '경희대 체육학과 재학' },
+      { text: '국어 HL과 영어 SL에서 많은 발표를 했기 때문에 대학 팀플 과제 발표에서 높은 전달력을 보여줄 수 있었습니다.', who: '박○○ 졸업생', tag: '간호학과 재학' },
+      { text: '내신을 무조건 챙기세요. 만약 내신이 조금 낮아도 좌절하지 말고 열심히 살면 방법이 있습니다.', who: '정○○ 선배', tag: '경제 HL' }
+    ]
+  }
+];
+
+/* ==========================================================================
+   좋은 주제 정하는 법 — 인터뷰 인용으로 구성
+========================================================================== */
+const TOPIC_GUIDE = [
+  {
+    id: 'start', title: '1. 어디서 출발하는가', icon: '◉',
+    lead: '거창한 문제의식이 아니라, 수업 중이나 일상에서 실제로 품은 궁금증에서 시작했다는 답이 가장 많습니다.',
+    refs: [['ee', 0], ['math-sl', 4], ['math-hl', 2], ['chem-hl', 2], ['biology-sl', 2]]
+  },
+  {
+    id: 'rq', title: '2. 연구 질문을 좁히기', icon: '◎',
+    lead: '같은 주제라도 질문의 범위가 결과를 가릅니다. 좁고 분명한 질문이 좋은 결과물의 조건이라는 말이 반복됩니다.',
+    refs: [['ee', 2], ['ee', 1], ['math-sl', 5], ['economics-hl', 3]]
+  },
+  {
+    id: 'feasible', title: '3. 실제로 끝낼 수 있는가', icon: '⚑',
+    lead: '가장 자주 나온 실패 원인은 주제가 나빠서가 아니라 데이터나 자료가 나오지 않아서였습니다. 주제를 정할 때 자료 확보 가능성을 먼저 확인하세요.',
+    refs: [['physics-hl', 4], ['biology-sl', 3], ['history-sl', 4], ['history-hl', 4], ['chem-sl', 3], ['biology-hl', 7]]
+  },
+  {
+    id: 'eesubject', title: '4. EE는 어느 과목으로 쓸까', icon: '✦',
+    lead: '과목마다 유불리가 뚜렷하게 갈립니다. 아래는 실제로 그 과목으로 EE를 쓴 선배와 담당 선생님의 판단입니다. 서로 상충하는 조언도 그대로 두었습니다.',
+    refs: [['ee', 6], ['math-hl', 7], ['math-hl', 8], ['biology-hl', 4], ['economics-hl', 4], ['chem-sl', 5], ['physics-hl', 5], ['history-hl', 5], ['englishb-hl', 3]]
+  }
+];
+
+/* ==========================================================================
+   참고 사이트
+========================================================================== */
+const RESOURCE_GROUPS = [
+  {
+    title: 'IB 공식 자료',
+    note: '가장 믿을 수 있는 1차 자료입니다. 과목 세부 배점이나 규정이 헷갈릴 때는 여기부터 확인하세요.',
+    items: [
+      { name: 'IB 디플로마 프로그램 공식 안내', url: 'https://ibo.org/en/dp', desc: 'DP 전체 구조, 교과군, 평가 방식에 대한 IB 본부의 공식 설명입니다.' },
+      { name: '지식이론 (TOK) 공식 페이지', url: 'https://ibo.org/programmes/diploma-programme/curriculum/dp-core/theory-of-knowledge/', desc: '전시회와 1,600단어 에세이로 평가된다는 공식 설명과 관련 자료 링크가 있습니다.' },
+      { name: '소논문 (EE) 공식 페이지', url: 'https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/extended-essay/', desc: 'EE의 목적, 과정, 평가 개요를 담은 공식 안내입니다.' },
+      { name: 'CAS 공식 페이지', url: 'https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-and-service/', desc: '창의·활동·봉사의 정의와 학습 성과에 대한 공식 설명입니다.' },
+      { name: 'EE Subject Brief (2027년 시험부터)', url: 'https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/ee_subjectbrief_en.pdf', desc: 'PDF · 2027 개정 EE의 평가 모델과 예시 연구 질문이 들어 있습니다. 이 앱의 EE 정보도 여기와 공식 소논문 가이드를 기준으로 했습니다.' },
+      { name: 'TOK Subject Brief', url: 'https://ibo.org/globalassets/new-structure/programmes/dp/pdfs/tok-sb-english.pdf', desc: 'PDF · TOK 교육과정 구조와 평가 과제를 2쪽으로 요약한 공식 자료입니다.' },
+      { name: 'IB 한국어 소개 자료', url: 'https://ibo.org/globalassets/new-structure/about-the-ib/pdfs/korean-cs-korean-version.pdf', desc: 'PDF · 한국 공교육의 IB 도입 경과를 IB 본부가 한국어로 정리한 자료입니다.' },
+      { name: 'IB 프로그램 자료 센터 (PRC)', url: 'https://resources.ibo.org', desc: '과목별 공식 가이드 전문이 있는 곳입니다. 학교 계정이 있어야 들어갈 수 있으니 담당 선생님께 문의하세요.' },
+      { name: 'IB 공식 스토어', url: 'https://store.ibo.org', desc: '공식 가이드와 간행물을 구입할 수 있는 곳입니다.' }
+    ]
+  },
+  {
+    title: '선배들이 실제로 쓴 학습 도구',
+    note: '인터뷰에서 직접 언급된 것만 적었습니다. 학교 계정이 필요한 것도 있으니 확인하세요.',
+    items: [
+      { name: 'Kognity (코그니티)', url: 'https://kognity.com', desc: '물리·화학·생명 선배들이 개념이 막힐 때 썼다고 언급한 IB 전용 학습 플랫폼입니다. 학교에서 계정을 제공하는 경우에만 쓸 수 있습니다.' },
+      { name: 'BBC Learning English', url: 'https://www.bbc.co.uk/learningenglish', desc: '영어 B SL 선배가 2학년 때 걸어서 등하교하며 BBC 영어 방송을 들었다고 한 데서 가져왔습니다.' },
+      { name: 'YouTube — IB Physics 강의 채널', url: 'https://www.youtube.com/results?search_query=IB+Physics+Andy+Masley', desc: '물리 SL 선배가 추천한 Andy Masley 채널 검색 결과입니다. 교과서 문제와 함께 보면 도움이 된다고 했습니다.' },
+      { name: '말해보카', url: 'https://www.speak-voca.com', desc: '영어 단어 암기 앱입니다. 하루 50개씩 꾸준히 외웠다는 선배의 방법과 함께 언급되었습니다.' }
+    ]
+  }
+];
 
 /* ==========================================================================
    STATE & HELPERS
@@ -3488,7 +3727,8 @@ function renderDetail(route) {
 
   if (parsed.kind === 'core') {
     const core = CORES.find((c) => c.id === parsed.id);
-    const extra = core.extraType === 'tok-ee' ? tokEeMatrixHTML() : (core.extraType === 'cas-lo' ? casOutcomesHTML() : '');
+    const extra = (core.id === 'tok' ? tokPromptsHTML() : '') +
+      (core.extraType === 'tok-ee' ? tokEeMatrixHTML() : (core.extraType === 'cas-lo' ? casOutcomesHTML() : ''));
     $('#detail-body').innerHTML =
       '<div class="detail-hero">' +
         '<div class="d-top-row"><div class="d-head"><h1>' + esc(core.name) + '</h1><span class="chip ' + core.chipCls + '">' + esc(core.badge) + '</span></div></div>' +
@@ -3600,7 +3840,7 @@ function switchMainView(viewName, route) {
   mainView = viewName;
   document.querySelectorAll('[data-main-view]').forEach((btn) =>
     btn.setAttribute('aria-current', String(btn.getAttribute('data-main-view') === viewName)));
-  ['home', 'detail', 'score', 'voices', 'combo', 'difficulty', 'glossary'].forEach((v) => {
+  ['home', 'detail', 'score', 'voices', 'combo', 'difficulty', 'glossary', 'tips', 'resources'].forEach((v) => {
     const el = $('#view-' + v);
     if (el) el.hidden = viewName !== v;
   });
@@ -3616,6 +3856,8 @@ function switchMainView(viewName, route) {
   else if (viewName === 'combo') renderCombo();
   else if (viewName === 'difficulty') renderDifficulty();
   else if (viewName === 'glossary') renderGlossary();
+  else if (viewName === 'tips') renderTips();
+  else if (viewName === 'resources') renderResources();
 
   const hash = viewName === 'detail' ? '#' + (route || currentRoute) : (viewName === 'home' ? '#' : '#' + viewName);
   if (location.hash !== hash) history.replaceState(null, '', hash);
@@ -3661,6 +3903,12 @@ document.addEventListener('click', (e) => {
 
   const vtBtn = e.target.closest('[data-voice-tab]');
   if (vtBtn) { voiceTab = vtBtn.getAttribute('data-voice-tab'); renderVoices(); return; }
+
+  const tipBtn = e.target.closest('[data-tip-theme]');
+  if (tipBtn) { tipTheme = tipBtn.getAttribute('data-tip-theme'); renderTips(); return; }
+
+  const resBtn = e.target.closest('[data-res-tab]');
+  if (resBtn) { resTab = resBtn.getAttribute('data-res-tab'); renderResources(); return; }
 
   const comboBtn = e.target.closest('[data-combo]');
   if (comboBtn) { toggleCombo(comboBtn.getAttribute('data-combo')); return; }
@@ -4093,6 +4341,113 @@ function renderDifficulty() {
       '</article>').join('');
 }
 
+
+/* ==========================================================================
+   주제별 조언 (#tips)
+========================================================================== */
+let tipTheme = 'time';
+
+function ivRef(key, idx) {
+  const list = INTERVIEWS[key];
+  if (!list || !list[idx]) return null;
+  const iv = list[idx];
+  const label = (CORES.find((c) => c.id === key) || {}).name ||
+    (() => { const m = key.match(/^([a-z]+)-(sl|hl)$/); if (!m) return key;
+      const s = SUBJECTS.find((x) => x.id === m[1]); return s ? s.name + ' ' + m[2].toUpperCase() : key; })();
+  return { iv, label, route: key };
+}
+
+function ivCardHTML(r) {
+  return '<article class="qa-card"><span class="qa-role ' + r.iv.role + '">' + esc(r.iv.who) + ' · ' + esc(r.iv.tag) + '</span>' +
+    '<h4>Q. ' + esc(r.iv.q) + '</h4><p>A. ' + esc(r.iv.a) + '</p>' +
+    '<button type="button" class="src-link" data-route="' + r.route + '">' + esc(r.label) + ' 상세 →</button></article>';
+}
+function plainCardHTML(q) {
+  return '<article class="qa-card"><span class="qa-role senior">' + esc(q.who) + ' · ' + esc(q.tag) + '</span>' +
+    '<p style="font-size:14.5px;color:var(--ink)">"' + esc(q.text) + '"</p></article>';
+}
+
+function renderTips() {
+  const t = TIP_THEMES.find((x) => x.id === tipTheme) || TIP_THEMES[0];
+  document.querySelectorAll('[data-tip-theme]').forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-tip-theme') === t.id)));
+
+  const refs = t.refs.map(([k, i]) => ivRef(k, i)).filter(Boolean);
+  let body;
+
+  if (t.split) {
+    // AI: 활용 쪽 / 경계 쪽으로 나눠 표시
+    const pro = refs.filter((r) => r.iv.role === 'senior');
+    const con = refs.filter((r) => r.iv.role !== 'senior');
+    body =
+      '<div class="split-head pro"><h3>활용한 쪽 — 재학생</h3><p>이해가 막힐 때 설명을 받는 용도로 썼다는 답이 많습니다.</p></div>' +
+      '<div class="qa-grid">' + pro.map(ivCardHTML).join('') + '</div>' +
+      '<div class="split-head con"><h3>경계한 쪽 — 선생님</h3><p>답을 대신 받아오는 것과 자료의 신뢰성을 문제 삼습니다.</p></div>' +
+      '<div class="qa-grid">' + con.map(ivCardHTML).join('') + '</div>';
+  } else {
+    body = '<div class="qa-grid">' + refs.map(ivCardHTML).join('') +
+      (t.quotes || []).map(plainCardHTML).join('') + '</div>';
+  }
+
+  $('#tipsBody').innerHTML =
+    '<section class="phase"><div class="phase-title"><span class="n">' + esc(t.icon) + '</span><h3>' + esc(t.title) + '</h3></div>' +
+    '<p class="panel-sub">' + esc(t.lead) + '</p>' + body + '</section>';
+}
+
+/* ==========================================================================
+   참고 자료 · 주제 정하는 법 (#resources)
+========================================================================== */
+let resTab = 'topic';
+
+function renderResources() {
+  document.querySelectorAll('[data-res-tab]').forEach((b) =>
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-res-tab') === resTab)));
+
+  if (resTab === 'topic') {
+    $('#resBody').innerHTML =
+      '<p class="panel-sub">IA와 EE의 주제를 정하는 방법입니다. 아래는 모두 인터뷰에서 인용한 발언이며, 서로 어긋나는 조언도 그대로 두었습니다.</p>' +
+      TOPIC_GUIDE.map((g) => {
+        const refs = g.refs.map(([k, i]) => ivRef(k, i)).filter(Boolean);
+        return '<section class="phase"><div class="phase-title"><span class="n">' + esc(g.icon) + '</span><h3>' + esc(g.title) + '</h3></div>' +
+          '<p class="panel-sub">' + esc(g.lead) + '</p>' +
+          '<div class="qa-grid">' + refs.map(ivCardHTML).join('') + '</div></section>';
+      }).join('');
+    return;
+  }
+
+  $('#resBody').innerHTML =
+    '<p class="panel-sub">아래 링크는 새 창에서 열립니다. 기출 문제를 무단으로 배포하는 사이트는 넣지 않았습니다. 그런 자료는 IB 학문적 정직성(Academic honesty) 규정에 걸릴 수 있으니 쓰지 마세요.</p>' +
+    RESOURCE_GROUPS.map((g) =>
+      '<section class="phase"><div class="phase-title"><span class="n">' + g.items.length + '곳</span><h3>' + esc(g.title) + '</h3></div>' +
+      '<p class="panel-sub">' + esc(g.note) + '</p>' +
+      '<div class="link-grid">' + g.items.map((it) =>
+        '<a class="link-card" href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="link-name">' + esc(it.name) + ' <span class="ext">↗</span></span>' +
+        '<span class="link-url">' + esc(it.url.replace(/^https?:\/\//, '').slice(0, 54)) + (it.url.length > 62 ? '…' : '') + '</span>' +
+        '<span class="link-desc">' + esc(it.desc) + '</span></a>').join('') +
+      '</div></section>').join('');
+}
+
+/* ==========================================================================
+   TOK 지식전시회 프롬프트 35개
+========================================================================== */
+let promptQuery = '';
+
+function tokPromptsHTML() {
+  const q = promptQuery.toLowerCase();
+  const list = TOK_PROMPTS.map((t, i) => ({ n: i + 1, t }))
+    .filter((p) => !q || p.t.toLowerCase().includes(q) || String(p.n) === q);
+  return '<section class="phase"><div class="phase-title"><span class="n">IA 프롬프트</span>' +
+    '<h3>지식전시회 프롬프트 35개 (Exhibition IA prompts)</h3>' +
+    '<small>이 중 하나를 골라 실제 오브젝트 3개와 연결해 설명합니다. 고른 프롬프트는 바꿀 수 없습니다.</small></div>' +
+    '<input type="search" class="search-input" id="promptSearch" value="' + esc(promptQuery) + '" placeholder="프롬프트 검색 (예: 확실성, 편견, 윤리)" aria-label="프롬프트 검색" style="max-width:320px;margin-bottom:12px" />' +
+    (list.length
+      ? '<ol class="prompt-list">' + list.map((p) =>
+          '<li class="prompt-item"><span class="pnum">' + p.n + '</span><span>' + esc(p.t) + '</span></li>').join('') + '</ol>'
+      : '<p class="nohit">검색 결과가 없습니다.</p>') +
+    '<p class="note">오브젝트는 인터넷에서 찾은 추상적 이미지가 아니라, 실제 시간과 공간 속에 존재하는 구체적 사물이어야 합니다. — 황○○ 선생님</p></section>';
+}
+
 /* ==========================================================================
    BOOTSTRAP
 ========================================================================== */
@@ -4102,6 +4457,14 @@ $('#brandHomeBtn').addEventListener('click', () => {
 });
 $('#backHomeBtn').addEventListener('click', () => {
   switchMainView('home'); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.addEventListener('input', (e) => {
+  if (e.target && e.target.id === 'promptSearch') {
+    promptQuery = e.target.value.trim();
+    renderDetail(currentRoute);
+    const el = $('#promptSearch');
+    if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  }
 });
 $('#glossSearch').addEventListener('input', (e) => {
   glossQuery = e.target.value.trim(); renderGlossary();
@@ -4114,7 +4477,7 @@ $('#globalSearch').addEventListener('input', (e) => {
 function bootFromHash() {
   const h = (location.hash || '').replace(/^#/, '');
   if (!h) { switchMainView('home'); return; }
-  if (['score', 'voices', 'combo', 'difficulty', 'glossary'].includes(h)) { switchMainView(h); return; }
+  if (['score', 'voices', 'combo', 'difficulty', 'glossary', 'tips', 'resources'].includes(h)) { switchMainView(h); return; }
   if (parseRoute(h)) { switchMainView('detail', h); return; }
   switchMainView('home');
 }
