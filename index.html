@@ -2325,8 +2325,8 @@ const SUBJECTS = [
   }
   ,
   {
-    id: 'economics', name: '경제', en: 'Economics (Group 3 · 2022 개정 · 본교 HL 개설)',
-    summary: '미시경제학·거시경제학·국제경제학을 9개 핵심 개념(Key Concepts) 틀로 다루는 과목입니다. SL은 Paper 1·2와 IA 3편으로, HL은 정책 분석 중심의 Paper 3가 추가되어 외부평가 비중이 80%로 올라갑니다. 본교에서는 HL 과정이 개설됩니다.',
+    id: 'economics', name: '경제', en: 'Economics (Group 3 · 2022 개정 · SL · HL 개설)',
+    summary: '미시경제학·거시경제학·국제경제학을 9개 핵심 개념(Key Concepts) 틀로 다루는 과목입니다. SL은 Paper 1·2와 IA 3편으로, HL은 정책 분석 중심의 Paper 3가 추가되어 외부평가 비중이 80%로 올라갑니다. 본교에서는 SL과 HL이 모두 개설됩니다.',
     scopeCommon: ['Unit 1 경제학 입문 (Introduction to economics · 9 key concepts)', 'Unit 2 미시경제학 (Microeconomics · 수요·공급·시장실패)', 'Unit 3 거시경제학 (Macroeconomics · 총수요·총공급·정책)', 'Unit 4 세계경제 (The global economy · 국제무역·환율·경제발전)'],
     scopeHLOnly: ['HL 심화: 기업 이론과 시장구조 (Theory of the firm and market structures)', 'HL 심화: 정량 분석 (Quantitative techniques · 탄력성·조세 귀착·승수 계산)'],
     diffSummary: {
@@ -3014,7 +3014,7 @@ function eeLanguageHTML() {
 const GROUP_INFO = {
   langlit:   { group: 1, offered: ['HL'] },
   englishb:  { group: 2, offered: ['SL', 'HL'] },
-  economics: { group: 3, offered: ['HL'] },
+  economics: { group: 3, offered: ['SL', 'HL'] },
   history:   { group: 3, offered: ['SL', 'HL'] },
   biology:   { group: 4, offered: ['SL', 'HL'] },
   chem:      { group: 4, offered: ['SL', 'HL'] },
@@ -3373,6 +3373,7 @@ const CAREER_FIT = {
     'biology-hl': ['care', '생체공학이 아니라면 공학 전공과의 연결이 약한 편입니다. 암기 비중이 커서 물리·화학에 쓸 시간을 가져갑니다.'],
     'history-hl': ['care', 'Paper 3가 추가되어 150분에 에세이 3편을 써야 합니다. HL 슬롯 하나를 이공계 과목에 쓰지 못하게 되므로 진로와의 연결을 다시 따져보세요.'],
     'economics-hl': ['care', 'Group 3을 HL로 가져가면 HL 세 자리 중 하나를 쓰게 됩니다. 경제 자체에 뚜렷한 관심이 없다면 역사 SL 쪽이 부담이 적습니다.'],
+    'economics-sl': ['rec', '담당 선생님은 "그래프가 있어서 이과생이 더 나을 때도 있다"며 이과생에게 경제 SL을 추천했습니다. HL 자리를 쓰지 않고 Group 3을 채울 수 있습니다.'],
     'theatre-sl': ['care', '"이과인데 물리를 선택하지 않을 경우 국내 대입 시 불리할 가능성이 큽니다"라는 선배의 조언이 있습니다. 영어연극은 시험이 없는 대신 과제량이 많습니다.'],
     'englishb-hl': ['rec', '해외 대학을 조금이라도 고려한다면 유리합니다. 다만 문학 작품 2편을 영어로 읽어야 합니다.']
   },
@@ -3383,6 +3384,7 @@ const CAREER_FIT = {
     'biology-hl': ['rec', '생명과학 전공이라면 HL을 권합니다. "공학·과학 계열이라면 HL을 고려하는 것이 좋다"는 담당 선생님의 말이 있습니다.'],
     'math-sl':    ['care', '자연과학 전공은 대학 1학년부터 미적분을 깊이 다룹니다. 수학 HL을 감당할 수 있는지 먼저 따져보세요.'],
     'history-hl': ['care', '진로와의 연결이 약하고 HL 부담이 큽니다. Group 3은 SL로 가져가는 편이 일반적입니다.'],
+    'economics-sl': ['rec', '담당 선생님은 이과생에게 경제 SL을 추천했습니다. 다만 IB 경제의 체감 난이도를 "1~10 중 8~9"라고 한 점은 감안하세요.'],
     'theatre-sl': ['care', '과학 2과목을 들을 수 없게 됩니다. 자연과학 진로라면 과학 HL + 과학 1과목 구성을 먼저 검토하세요.']
   },
   med: {
@@ -3396,6 +3398,7 @@ const CAREER_FIT = {
   },
   biz: {
     'economics-hl': ['rec', '경영·경제 진로라면 가장 직접적으로 연결되는 과목입니다. 다만 담당 선생님은 IB 경제의 체감 난이도를 "1~10 중 8~9"라고 했습니다.'],
+    'economics-sl': ['rec', '경영·경제 진로와 직접 연결되면서 HL 세 자리를 쓰지 않는 구성입니다. 해외 대학이 경제 HL을 요구하는지만 먼저 확인하세요.'],
     'math-hl':    ['rec', '해외 경영·경제 학부는 수학 HL을 요구하는 경우가 많습니다. 담당 선생님도 "몇몇 대학에서 수학 HL과 경제 HL을 입학 조건으로 삼는다"고 했습니다.'],
     'math-sl':    ['care', '국내 진학은 가능하지만 해외를 고려한다면 지원 대학의 요구사항을 먼저 확인하세요.'],
     'history-hl': ['rec', '사회과학 쪽이라면 사료 분석과 논증 훈련이 그대로 쓰입니다. "글 읽고 글 쓰는 게 좋고 분석하는 걸 잘하는 친구들에게 추천"이라는 선배의 말이 있습니다.'],
