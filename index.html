@@ -1359,6 +1359,19 @@
   .pick.on b { color: var(--bg); opacity: .8; }
   .pick.notoffered { opacity: .55; border-style: dashed; }
   .xmark { font-size: 11px; font-weight: 700; color: var(--ia); }
+  .fit {
+    font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
+    letter-spacing: -.02em;
+  }
+  .fit.rec { background: var(--cas-soft, rgba(16,140,90,.14)); color: var(--cas); }
+  .fit.care { background: var(--ia-soft); color: var(--ia); }
+  .pick.on .fit { background: rgba(255,255,255,.18); color: var(--bg); }
+  .career-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .fit-note {
+    margin: 0 0 14px; padding: 10px 14px; font-size: 13px; line-height: 1.6;
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; color: var(--muted);
+  }
+  .fit-note .fit { margin: 0 1px; }
   .pick.on .xmark { color: var(--bg); }
   .ok-reasons { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--cas); font-weight: 600; }
   .warn-reasons { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
@@ -3281,6 +3294,75 @@ const RESOURCE_GROUPS = [
   }
 ];
 
+
+/* ==========================================================================
+   진로별 과목 적합도
+   판단 근거는 인터뷰 발언과 과목 구조에서 가져왔습니다.
+   입시 결과를 보장하는 기준이 아니라 참고 의견입니다.
+========================================================================== */
+const CAREER_PATHS = [
+  { id: 'none',    name: '아직 미정',            short: '미정' },
+  { id: 'eng',     name: '공학 (항공우주·기계·전자·컴퓨터)', short: '공학' },
+  { id: 'sci',     name: '자연과학 (물리·화학·수학)',       short: '자연과학' },
+  { id: 'med',     name: '의약·보건·생명',                  short: '의약·생명' },
+  { id: 'biz',     name: '경영·경제·사회과학',              short: '경영·사회' },
+  { id: 'hum',     name: '인문·어문·예술',                  short: '인문·예술' }
+];
+
+// verdict: 'rec' 추천 · 'care' 신중 · (없으면 무난)
+const CAREER_FIT = {
+  eng: {
+    'physics-hl': ['rec', '공학계열이라면 가장 먼저 확보해야 할 과목입니다. "공학계열 진로를 가졌으면 무조건 들어야 한다"는 담당 선생님의 말이 있습니다.'],
+    'physics-sl': ['care', '물리를 이수한다는 점은 남지만, 공학 심화 내용은 HL에서 다룹니다. 다른 HL 부담이 크지 않다면 HL을 먼저 검토하세요.'],
+    'math-hl':    ['rec', '공대 전공 수학의 기초가 됩니다. 다만 "수학적 개념의 기본이 잡혀 있지 않으면 HL은 절대 비추천"이라는 담당 선생님의 경고도 함께 보세요.'],
+    'math-sl':    ['care', '국내 진학은 가능하지만, 해외 공대는 수학 HL을 입학 조건으로 요구하는 경우가 많습니다. 해외를 고려한다면 지원 대학의 과목 요구사항을 먼저 확인하세요.'],
+    'chem-hl':    ['rec', '재료·화공·추진 분야로 간다면 강점이 됩니다. "공업 계열이나 공대, 순수 자연과학 쪽으로는 화학이 더 범위가 넓다"는 담당 선생님의 말이 있습니다.'],
+    'biology-hl': ['care', '생체공학이 아니라면 공학 전공과의 연결이 약한 편입니다. 암기 비중이 커서 물리·화학에 쓸 시간을 가져갑니다.'],
+    'history-hl': ['care', 'Paper 3가 추가되어 150분에 에세이 3편을 써야 합니다. HL 슬롯 하나를 이공계 과목에 쓰지 못하게 되므로 진로와의 연결을 다시 따져보세요.'],
+    'economics-hl': ['care', 'Group 3을 HL로 가져가면 HL 세 자리 중 하나를 쓰게 됩니다. 경제 자체에 뚜렷한 관심이 없다면 역사 SL 쪽이 부담이 적습니다.'],
+    'theatre-sl': ['care', '"이과인데 물리를 선택하지 않을 경우 국내 대입 시 불리할 가능성이 큽니다"라는 선배의 조언이 있습니다. 영어연극은 시험이 없는 대신 과제량이 많습니다.'],
+    'englishb-hl': ['rec', '해외 대학을 조금이라도 고려한다면 유리합니다. 다만 문학 작품 2편을 영어로 읽어야 합니다.']
+  },
+  sci: {
+    'physics-hl': ['rec', '물리학·천문 쪽이라면 필수에 가깝습니다. 수학 HL과 함께 가면 서로 보완됩니다.'],
+    'math-hl':    ['rec', '순수 자연과학 전공의 공통 기초입니다. 수학과 진로라면 더욱 그렇습니다.'],
+    'chem-hl':    ['rec', '화학·신소재 쪽이라면 핵심 과목입니다.'],
+    'biology-hl': ['rec', '생명과학 전공이라면 HL을 권합니다. "공학·과학 계열이라면 HL을 고려하는 것이 좋다"는 담당 선생님의 말이 있습니다.'],
+    'math-sl':    ['care', '자연과학 전공은 대학 1학년부터 미적분을 깊이 다룹니다. 수학 HL을 감당할 수 있는지 먼저 따져보세요.'],
+    'history-hl': ['care', '진로와의 연결이 약하고 HL 부담이 큽니다. Group 3은 SL로 가져가는 편이 일반적입니다.'],
+    'theatre-sl': ['care', '과학 2과목을 들을 수 없게 됩니다. 자연과학 진로라면 과학 HL + 과학 1과목 구성을 먼저 검토하세요.']
+  },
+  med: {
+    'biology-hl': ['rec', '의약·보건·생명 계열의 핵심 과목입니다. 암기량이 많다는 점은 감안하세요.'],
+    'chem-hl':    ['rec', '생명과 함께 가장 자주 요구되는 조합입니다. 간호학과 진학 졸업생도 "생명 HL과 화학 HL을 같이 들을 수 있었다면 수학 HL 대신 화학 HL을 들었을 것"이라고 했습니다.'],
+    'chem-sl':    ['care', '화학을 SL로만 들으면 대학 기초 화학에서 격차를 느낄 수 있습니다. 가능하면 HL을 검토하세요.'],
+    'physics-hl': ['care', '의약·생명 진로와 직접 연결은 약합니다. 생명·화학에 HL 두 자리를 쓰는 편이 일반적입니다.'],
+    'math-hl':    ['care', '필수는 아닙니다. 수학 HL에 쓸 시간을 생명·화학에 쓰는 선택도 합리적입니다.'],
+    'history-hl': ['care', '진로 연결이 약하고 HL 부담이 큽니다.'],
+    'theatre-sl': ['care', '과학 2과목 구성이 불가능해집니다. 의약·생명 계열에서는 불리하게 작용할 수 있습니다.']
+  },
+  biz: {
+    'economics-hl': ['rec', '경영·경제 진로라면 가장 직접적으로 연결되는 과목입니다. 다만 담당 선생님은 IB 경제의 체감 난이도를 "1~10 중 8~9"라고 했습니다.'],
+    'math-hl':    ['rec', '해외 경영·경제 학부는 수학 HL을 요구하는 경우가 많습니다. 담당 선생님도 "몇몇 대학에서 수학 HL과 경제 HL을 입학 조건으로 삼는다"고 했습니다.'],
+    'math-sl':    ['care', '국내 진학은 가능하지만 해외를 고려한다면 지원 대학의 요구사항을 먼저 확인하세요.'],
+    'history-hl': ['rec', '사회과학 쪽이라면 사료 분석과 논증 훈련이 그대로 쓰입니다. "글 읽고 글 쓰는 게 좋고 분석하는 걸 잘하는 친구들에게 추천"이라는 선배의 말이 있습니다.'],
+    'englishb-hl': ['rec', '해외 대학과 국제 분야를 고려한다면 유리합니다.'],
+    'physics-hl': ['care', '진로 연결이 약합니다. HL 자리를 경제나 수학에 쓰는 편이 일반적입니다.'],
+    'biology-hl': ['care', '진로 연결이 약합니다. 과학은 SL로 가져가는 구성을 먼저 검토하세요.'],
+    'chem-hl':    ['care', '진로 연결이 약합니다. 과학은 SL로 가져가는 구성을 먼저 검토하세요.']
+  },
+  hum: {
+    'history-hl': ['rec', '인문·사회 진로의 중심 과목입니다. 사료 분석과 에세이 훈련이 전공 공부로 그대로 이어집니다.'],
+    'englishb-hl': ['rec', '어문·국제 계열이라면 문학 작품을 영어로 다루는 경험이 직접 쓰입니다.'],
+    'theatre-sl': ['rec', '예술·공연 진로라면 직접 연결됩니다. 연극 연출이 진로인 선배도 "나중에 큰 메리트가 될 것"이라고 선택했습니다.'],
+    'economics-hl': ['care', '사회과학 쪽이면 유용하지만 수학적 처리가 많습니다. 담당 선생님은 "그래프가 있어서 이과생이 더 나을 때도 있다"고 했습니다.'],
+    'math-hl':    ['care', '"문과가 HL을 선택하는 것은 아무래도 신중해야 할 선택"이라는 선배의 말이 있습니다. 진로가 요구하지 않는다면 SL을 권합니다.'],
+    'physics-hl': ['care', '진로 연결이 약하고 부담이 큽니다. 과학은 SL로 가져가는 구성을 검토하세요.'],
+    'chem-hl':    ['care', '진로 연결이 약합니다.'],
+    'biology-hl': ['care', '진로 연결이 약합니다.']
+  }
+};
+
 /* ==========================================================================
    STATE & HELPERS
 ========================================================================== */
@@ -3910,6 +3992,9 @@ document.addEventListener('click', (e) => {
   const resBtn = e.target.closest('[data-res-tab]');
   if (resBtn) { resTab = resBtn.getAttribute('data-res-tab'); renderResources(); return; }
 
+  const careerBtn = e.target.closest('[data-career]');
+  if (careerBtn) { careerPath = careerBtn.getAttribute('data-career'); saveCareer(); renderCombo(); return; }
+
   const comboBtn = e.target.closest('[data-combo]');
   if (comboBtn) { toggleCombo(comboBtn.getAttribute('data-combo')); return; }
 
@@ -4144,6 +4229,14 @@ function wireBoard(host, lvl) {
 ========================================================================== */
 const COMBO_KEY = 'ib_combo_v1';
 let combo = loadCombo();
+let careerPath = loadCareer();
+
+function loadCareer() {
+  try { const v = localStorage.getItem('ib_career_v1'); if (CAREER_PATHS.some((c) => c.id === v)) return v; } catch (e) {}
+  return 'none';
+}
+function saveCareer() { try { localStorage.setItem('ib_career_v1', careerPath); } catch (e) {} }
+function fitOf(key) { return (CAREER_FIT[careerPath] || {})[key] || null; }
 
 function loadCombo() {
   try {
@@ -4211,15 +4304,58 @@ function checkCombo() {
   if (extra.length && items.length === 6)
     oks.push('6번째 과목으로 Group ' + extra.join(', ') + '에서 한 과목을 더 골랐습니다.');
 
-  const sciCount = (byGroup[4] || []).length;
-  if (sciCount >= 2) warns.push('과학 2과목 구성입니다. 국내 이공계 수시에서는 유리할 수 있으나 과제 부담이 커집니다.');
-  if (items.length === 6 && !sciCount) warns.push('과학(Group 4) 과목이 없습니다. 이공계 진학을 고려한다면 다시 검토하세요.');
+  const sci = byGroup[4] || [];
+  const sciHL = sci.filter((i) => i.lvl === 'HL').length;
+  const theatre = (byGroup[6] || []).length;
+
+  if (items.length) {
+    if (sci.length === 0) {
+      errors.push('과학(Group 4) 과목이 없습니다. 포산고는 과학을 최소 1과목 이수합니다.');
+    } else if (sciHL > 0 && sci.length < 2) {
+      errors.push('과학을 HL로 들으면 과학을 2과목 이수합니다. 과학 1과목을 더 고르세요.');
+    } else if (sciHL === 0 && sci.length >= 2) {
+      errors.push('과학 2과목은 그중 하나를 HL로 들을 때의 구성입니다. 과학 HL이 없으면 과학은 SL 1과목 + 영어연극 SL 구성입니다.');
+    } else if (sciHL === 0 && sci.length === 1 && !theatre && items.length === 6) {
+      errors.push('과학 HL을 듣지 않으면 과학 SL 1과목과 영어연극 SL을 함께 이수합니다. 영어연극 SL을 고르세요.');
+    } else if (sciHL > 0 && theatre) {
+      errors.push('과학 HL을 들으면 과학 2과목을 이수하므로 영어연극은 함께 듣지 않습니다.');
+    } else if (items.length === 6) {
+      oks.push(sciHL > 0
+        ? '과학 HL 구성입니다. 과학 2과목 · 영어연극 없음 — 본교 운영 패턴에 맞습니다.'
+        : '과학 SL 구성입니다. 과학 1과목 · 영어연극 SL — 본교 운영 패턴에 맞습니다.');
+    }
+  }
 
   const totalMin = items.reduce((a, i) => a + examMin(i.ld.parts), 0);
   const papers = items.reduce((a, i) => a + i.ld.papers, 0);
   const tasks = items.reduce((a, i) => a + i.ld.parts.filter((p) => p.type === 'ia' || p.type === 'ext').length, 0);
   const noExam = items.filter((i) => i.ld.papers === 0).length;
   return { items, errors, warns, oks, hl, sl, totalMin, papers, tasks, noExam, valid: errors.length === 0 && items.length === 6 };
+}
+
+function fitPanelHTML(r) {
+  if (careerPath === 'none' || !r.items.length) return '';
+  const rows = r.items.map((i) => {
+    const key = lvlKey(i.sub.id, i.lvl);
+    const f = fitOf(key);
+    return { i, f };
+  }).filter((x) => x.f);
+  if (!rows.length) return '<section class="phase"><div class="phase-title"><span class="n">진로 적합도</span><h3>특별히 짚을 과목이 없습니다</h3></div>' +
+    '<p class="note">고른 과목 모두 이 진로에서 무난한 선택입니다.</p></section>';
+  const rec = rows.filter((x) => x.f[0] === 'rec');
+  const care = rows.filter((x) => x.f[0] === 'care');
+  const block = (list, cls, title, desc) => list.length
+    ? '<div class="split-head ' + cls + '"><h3>' + title + '</h3><p>' + desc + '</p></div>' +
+      '<div class="qa-grid">' + list.map((x) =>
+        '<article class="qa-card"><span class="qa-role ' + (cls === 'pro' ? 'senior' : 'teacher') + '">' +
+        esc(x.i.sub.name) + ' ' + x.i.lvl + '</span><p style="font-size:14.5px;color:var(--ink)">' + esc(x.f[1]) + '</p></article>').join('') + '</div>'
+    : '';
+  return '<section class="phase"><div class="phase-title"><span class="n">진로 적합도</span>' +
+    '<h3>' + esc((CAREER_PATHS.find((c) => c.id === careerPath) || {}).name) + ' 기준으로 본 이 조합</h3>' +
+    '<small>참고 의견입니다. 최종 판단은 담당 선생님, 그리고 지망 대학의 과목 요구사항과 함께 하세요.</small></div>' +
+    block(rec, 'pro', '진로와 잘 맞는 선택', '이 진로에서 자주 권해지는 과목입니다.') +
+    block(care, 'con', '다시 따져볼 선택', '진로와의 연결이 약하거나 부담이 큰 과목입니다. 안 된다는 뜻은 아닙니다.') +
+    '</section>';
 }
 
 function renderCombo() {
@@ -4232,9 +4368,11 @@ function renderCombo() {
       const key = lvlKey(s.id, lv);
       const on = combo.includes(key);
       const off = !GROUP_INFO[s.id].offered.includes(lv);
+      const f = fitOf(key);
+      const badge = f ? '<span class="fit ' + f[0] + '" title="' + esc(f[1]) + '">' + (f[0] === 'rec' ? '추천' : '신중') + '</span>' : '';
       return '<button type="button" class="pick' + (on ? ' on' : '') + (off ? ' notoffered' : '') +
         '" data-combo="' + key + '" aria-pressed="' + on + '" title="' + (off ? '본교 미개설' : esc(s.en)) + '">' +
-        esc(s.name) + ' <b>' + lv + '</b>' + (off ? '<span class="xmark">미개설</span>' : '') + '</button>';
+        esc(s.name) + ' <b>' + lv + '</b>' + badge + (off ? '<span class="xmark">미개설</span>' : '') + '</button>';
     }).join('')).join('');
     const picked = r.items.filter((i) => i.group === g).length;
     return '<div class="gblock"><div class="gblock-head"><h4>' + esc(GROUP_NAMES[g]) + '</h4>' +
@@ -4267,6 +4405,12 @@ function renderCombo() {
   $('#comboBody').innerHTML =
     '<p class="panel-sub">이 화면은 포산고 개설 과목 기준입니다. Group 1~5에서 한 과목씩, 6번째는 Group 6(예술) 또는 Group 1~4에서 한 과목 더 고릅니다. <strong>포산고는 HL 3과목 · SL 3과목으로 운영하며, Group 1은 한국어 A: 언어와 문학 HL 하나뿐이라 전원 고정입니다.</strong> 과목을 누르면 선택·해제되고, 같은 과목의 다른 레벨은 자동으로 바뀝니다.</p>' +
     (comboMsg ? '<p class="alloc-msg warn">' + esc(comboMsg) + '</p>' : '') +
+    '<div class="career-bar"><span class="filter-label">진로</span><div class="seg" role="group" aria-label="진로 선택">' +
+      CAREER_PATHS.map((c) => '<button type="button" data-career="' + c.id + '" aria-pressed="' + (careerPath === c.id) + '">' + esc(c.short) + '</button>').join('') +
+    '</div></div>' +
+    (careerPath !== 'none'
+      ? '<p class="fit-note">' + esc((CAREER_PATHS.find((c) => c.id === careerPath) || {}).name) + ' 기준으로 과목 옆에 <span class="fit rec">추천</span> <span class="fit care">신중</span> 표시가 붙습니다. 선배·선생님 인터뷰와 과목 구조에서 가져온 참고 의견이며, 합격을 보장하거나 특정 과목을 금지하는 기준이 아닙니다.</p>'
+      : '') +
     '<div class="alloc-tools"><button type="button" class="btn" id="comboMine">내 조합으로 채우기</button>' +
     '<button type="button" class="btn" id="comboClear">모두 비우기</button>' +
     '<button type="button" class="btn primary" id="comboToScore">45점 시뮬레이터로 →</button></div>' +
@@ -4276,7 +4420,7 @@ function renderCombo() {
     '<div class="kpi"><b>' + r.papers + '개</b><span>최종 시험지 수</span></div>' +
     '<div class="kpi"><b>' + r.tasks + '개</b><span>IA · 제출 과제 수</span></div>' +
     '<div class="kpi"><b>' + r.noExam + '개</b><span>지필 시험 없는 과목</span></div></div>' +
-    chosen + verdict +
+    chosen + verdict + fitPanelHTML(r) +
     '<p class="verify"><strong>참고</strong> — 개설 현황은 인터뷰와 과목 자료에서 확인한 범위입니다. 실제 개설 과목과 시간표상 조합 가능 여부는 반드시 학교에 확인하세요. Core(TOK·EE·CAS)는 6과목과 별개로 전원 필수입니다.</p>';
 }
 
