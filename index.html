@@ -1550,7 +1550,7 @@
             <ul class="check-list">
               <li><span class="badge-req">총점</span><span><strong>최소 24점 이상</strong> 획득</span></li>
               <li><span class="badge-req cas">CAS</span><span><strong>18개월 활동 · CAS project · 7 learning outcomes · 3회 면담</strong> 최종 승인(Complete)</span></li>
-              <li><span class="badge-req">HL 하한선</span><span><strong>HL 과목 합계 12점 이상</strong></span></li>
+              <li><span class="badge-req">HL 하한선</span><span><strong>HL 과목 합계 12점 이상</strong> (포산고는 HL 3과목 운영)</span></li>
               <li><span class="badge-req">SL 하한선</span><span><strong>SL 과목 합계 9점 이상</strong></span></li>
               <li><span class="badge-req warn">Core 과락</span><span>TOK 또는 EE에 <strong>E 등급이 하나도 없어야 함</strong></span></li>
               <li><span class="badge-req warn">과목 과락</span><span>모든 교과목에서 <strong>2점 이상</strong> (1점이 하나라도 있으면 불합격)</span></li>
@@ -2964,11 +2964,11 @@ const GROUP_INFO = {
 ========================================================================== */
 const GLOSSARY = [
   { cat: '과정 전반', ko: '디플로마 프로그램', en: 'Diploma Programme (DP)', desc: 'IB의 고등학교 2년 과정. 6개 교과목과 Core(TOK·EE·CAS)로 구성되며 45점 만점으로 평가됩니다.' },
-  { cat: '과정 전반', ko: '표준과정', en: 'Standard Level (SL)', desc: '권장 수업 시간 150시간 기준의 과정. 보통 3과목을 SL로 이수합니다.' },
-  { cat: '과정 전반', ko: '심화과정', en: 'Higher Level (HL)', desc: '권장 수업 시간 240시간 기준의 과정. 보통 3과목(최대 4과목)을 HL로 이수합니다.' },
+  { cat: '과정 전반', ko: '표준과정', en: 'Standard Level (SL)', desc: '권장 수업 시간 150시간 기준의 과정. 포산고에서는 3과목을 SL로 이수합니다.' },
+  { cat: '과정 전반', ko: '심화과정', en: 'Higher Level (HL)', desc: '권장 수업 시간 240시간 기준의 심화 과정. 포산고에서는 3과목을 HL로 이수합니다. IB 규정상으로는 4과목까지 가능하지만 본교는 3과목으로 운영합니다.' },
   { cat: '과정 전반', ko: 'HL 심화 범위', en: 'Additional Higher Level (AHL)', desc: 'SL 범위에 더해 HL에서만 배우는 추가 내용. 과학·수학 과목에서 자주 쓰이는 표현입니다.' },
   { cat: '과정 전반', ko: '시험 세션', en: 'Examination session', desc: 'IB 공식 시험이 치러지는 시기. 5월(May)과 11월(November) 두 번이며 한국은 보통 11월 세션입니다.' },
-  { cat: '과정 전반', ko: '교과군', en: 'Subject group', desc: 'Group 1~6으로 나뉜 교과 분류. Group 1~5에서 각각 1과목씩 고르고, 6번째는 Group 6 또는 Group 1~4에서 한 과목 더 고릅니다.' },
+  { cat: '과정 전반', ko: '교과군', en: 'Subject group', desc: 'Group 1~6으로 나뉜 교과 분류. Group 1~5에서 각각 1과목씩 고르고, 6번째는 Group 6 또는 Group 1~4에서 한 과목 더 고릅니다. 포산고는 Group 1이 한국어 A: 언어와 문학 HL 하나뿐이므로 전원 고정입니다.' },
   { cat: '과정 전반', ko: '학문적 정직성', en: 'Academic honesty / Academic integrity', desc: '표절·대필·데이터 조작을 금지하는 IB의 핵심 규정. 위반 시 해당 과목 점수가 무효가 될 수 있습니다.' },
 
   { cat: '평가 용어', ko: '외부평가', en: 'External assessment (EA)', desc: 'IB 본부가 임명한 외부 채점관이 채점하는 평가. 최종 지필 시험과 HL 에세이·EE 등 제출 과제가 여기 속합니다.' },
@@ -4186,6 +4186,9 @@ function checkCombo() {
   if (items.length !== 6) errors.push('총 6과목을 선택해야 합니다. 현재 ' + items.length + '과목입니다.');
   else oks.push('6과목을 모두 채웠습니다.');
 
+  if (items.length && !combo.includes('langlit-hl'))
+    warns.push('포산고는 Group 1이 한국어 A: 언어와 문학 HL 하나뿐이라 전원 고정입니다. 반드시 포함해야 합니다.');
+
   const missing = [1, 2, 3, 4, 5].filter((g) => !byGroup[g]);
   if (missing.length) errors.push('Group ' + missing.join(', ') + '에서 최소 1과목을 골라야 합니다.');
   else if (items.length) oks.push('Group 1~5를 모두 채웠습니다.');
@@ -4193,9 +4196,8 @@ function checkCombo() {
   const hl = items.filter((i) => i.lvl === 'HL').length;
   const sl = items.length - hl;
   if (items.length === 6) {
-    if (hl < 3) errors.push('HL이 ' + hl + '과목입니다. 최소 3과목이 필요합니다.');
-    else if (hl > 4) errors.push('HL이 ' + hl + '과목입니다. 최대 4과목까지만 가능합니다.');
-    else oks.push('HL ' + hl + '과목 · SL ' + sl + '과목으로 레벨 구성이 맞습니다.');
+    if (hl !== 3) errors.push('HL이 ' + hl + '과목입니다. 포산고는 HL 3과목 · SL 3과목으로 운영합니다. (IB 규정상 HL 4과목도 가능하지만 본교 과정은 3과목입니다)');
+    else oks.push('HL 3과목 · SL ' + sl + '과목으로 레벨 구성이 맞습니다.');
   }
 
   items.forEach((it) => {
@@ -4237,7 +4239,7 @@ function renderCombo() {
     const picked = r.items.filter((i) => i.group === g).length;
     return '<div class="gblock"><div class="gblock-head"><h4>' + esc(GROUP_NAMES[g]) + '</h4>' +
       '<span class="zs ' + (picked ? 'ok' : (g === 6 ? 'info' : 'need')) + '">' +
-      (picked ? picked + '과목 선택' : (g === 6 ? '선택 사항' : '필수')) + '</span></div>' +
+      (picked ? picked + '과목 선택' : (g === 1 ? '전원 고정' : (g === 6 ? '선택 사항' : '필수'))) + '</span></div>' +
       '<div class="picks">' + chips + '</div></div>';
   }).join('');
 
@@ -4263,7 +4265,7 @@ function renderCombo() {
     '</div>';
 
   $('#comboBody').innerHTML =
-    '<p class="panel-sub">Group 1~5에서 한 과목씩, 6번째는 Group 6(예술) 또는 Group 1~4에서 한 과목 더 고릅니다. HL은 3~4과목입니다. 과목을 누르면 선택·해제되고, 같은 과목의 다른 레벨은 자동으로 바뀝니다.</p>' +
+    '<p class="panel-sub">이 화면은 포산고 개설 과목 기준입니다. Group 1~5에서 한 과목씩, 6번째는 Group 6(예술) 또는 Group 1~4에서 한 과목 더 고릅니다. <strong>포산고는 HL 3과목 · SL 3과목으로 운영하며, Group 1은 한국어 A: 언어와 문학 HL 하나뿐이라 전원 고정입니다.</strong> 과목을 누르면 선택·해제되고, 같은 과목의 다른 레벨은 자동으로 바뀝니다.</p>' +
     (comboMsg ? '<p class="alloc-msg warn">' + esc(comboMsg) + '</p>' : '') +
     '<div class="alloc-tools"><button type="button" class="btn" id="comboMine">내 조합으로 채우기</button>' +
     '<button type="button" class="btn" id="comboClear">모두 비우기</button>' +
