@@ -1282,7 +1282,7 @@
   .alumni-card > div { font-size: 14px; }
   .theme-seg button { padding: 6px 11px; font-size: 12.5px; }
 
-  /* 주제별 조언 */
+  /* 선배 조언 */
   .src-link {
     appearance: none; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
     background: none; border: 0; padding: 6px 0 0; color: var(--muted); text-align: left;
@@ -1489,8 +1489,8 @@
           <button type="button" class="nav-pill" data-main-view="difficulty" aria-current="false">체감 난이도</button>
           <button type="button" class="nav-pill" data-main-view="score" aria-current="false">45점 · 이수 기준</button>
           <button type="button" class="nav-pill" data-main-view="voices" aria-current="false">인터뷰</button>
-          <button type="button" class="nav-pill" data-main-view="tips" aria-current="false">주제별 조언</button>
-          <button type="button" class="nav-pill" data-main-view="resources" aria-current="false">자료 · 주제 정하기</button>
+          <button type="button" class="nav-pill" data-main-view="tips" aria-current="false">공부 · 진로 조언</button>
+          <button type="button" class="nav-pill" data-main-view="resources" aria-current="false">IA·EE 주제와 자료</button>
           <button type="button" class="nav-pill" data-main-view="glossary" aria-current="false">용어집</button>
         </nav>
         <div class="legend" aria-label="색상 범례">
@@ -1683,8 +1683,8 @@
     <section id="view-tips" hidden>
       <div class="sec-head" style="margin-top:0">
         <div class="sec-title-wrap">
-          <h2>주제별 조언</h2>
-          <span class="lvl-pill core">인터뷰 재구성</span>
+          <h2>공부 · 진로 조언</h2>
+          <span class="lvl-pill core">주제축으로 재배열</span>
         </div>
         <button class="back-btn" type="button" data-main-view="home">← 평가 구조로</button>
       </div>
@@ -1706,8 +1706,8 @@
     <section id="view-resources" hidden>
       <div class="sec-head" style="margin-top:0">
         <div class="sec-title-wrap">
-          <h2>참고 자료 · 좋은 주제 정하는 법</h2>
-          <span class="lvl-pill core">공식 자료 링크</span>
+          <h2>IA·EE 주제와 자료</h2>
+          <span class="lvl-pill core">주제 선정 · 공식 링크</span>
         </div>
         <button class="back-btn" type="button" data-main-view="home">← 평가 구조로</button>
       </div>
@@ -3331,7 +3331,7 @@ const TOK_PROMPTS = [
 ];
 
 /* ==========================================================================
-   주제별 조언 — 기존 인터뷰를 주제축으로 재배열 (새로 쓴 조언 없음)
+   선배 조언 — 기존 인터뷰를 주제축으로 재배열 (새로 쓴 조언 없음)
    refs: [INTERVIEWS 키, 인덱스]  /  quotes: 한 문장 답변·1학년 조언·졸업생에서 인용
 ========================================================================== */
 const TIP_THEMES = [
@@ -4691,7 +4691,7 @@ function renderDifficulty() {
 
 
 /* ==========================================================================
-   주제별 조언 (#tips)
+   선배 조언 (#tips)
 ========================================================================== */
 let tipTheme = 'time';
 
