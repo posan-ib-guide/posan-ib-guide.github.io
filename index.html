@@ -1385,6 +1385,26 @@
     font-size: 13.5px; line-height: 1.6; color: var(--ink);
   }
   .note-callout strong { display: block; color: var(--muted); margin-bottom: 3px; font-size: 13px; }
+  .cmd-note { margin: 0 0 14px; padding: 12px 16px; border-radius: 0 10px 10px 0;
+    background: var(--soft); border-left: 4px solid var(--line);
+    font-size: 13.5px; line-height: 1.6; color: var(--ink); }
+  .cmd-note strong { display: block; color: var(--muted); margin-bottom: 3px; font-size: 13px; }
+  .ao-head { margin: 22px 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+  .ao-head h3 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+  .ao-head .ao-en { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  .ao-head p { margin: 5px 0 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .ao-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px;
+    border-radius: 5px; margin-right: 7px; background: var(--ia-soft); color: var(--ia); }
+  .ao1 .ao-badge { background: var(--cas-soft, rgba(16,140,90,.14)); color: var(--cas); }
+  .ao3 .ao-badge { background: var(--en-soft); color: var(--en); }
+  .cmd-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .cmd-card { border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; background: var(--card); }
+  .cmd-card .cmd-en { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+  .cmd-card .cmd-ko { font-size: 13px; color: var(--muted); font-weight: 700; margin-top: 1px; }
+  .cmd-card .cmd-desc { margin: 8px 0 0; font-size: 13.5px; line-height: 1.6; }
+  .cmd-card .cmd-tip { margin: 7px 0 0; padding-top: 7px; border-top: 1px dashed var(--line);
+    font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+  .cmd-card .cmd-tip b { color: var(--ia); font-weight: 800; }
   .xmark { font-size: 11px; font-weight: 700; color: var(--ia); }
   .fit {
     font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
@@ -1431,6 +1451,10 @@
     .gloss-grid { grid-template-columns: 1fr; }
     .diff-row { grid-template-columns: 1fr; gap: 3px; }
   }
+  .accuracy-note { margin: 0 0 14px; padding: 11px 14px; border-radius: 9px;
+    background: var(--soft); border: 1px dashed var(--line);
+    font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+  .accuracy-note b { color: var(--ink); font-weight: 800; }
   .theme-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   @media (max-width: 580px) { .theme-seg { width: 100%; justify-content: center; } }
 </style>
@@ -1444,7 +1468,7 @@
         <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="홈으로 이동">
           <p class="eyebrow">IB Diploma Programme · 과목별 SL/HL · Core · 실제 인터뷰</p>
           <h1 class="site-title">IB DP 통합 가이드북</h1>
-          <p class="site-sub">과목별 SL·HL 평가 구조, 45점 구성과 이수 기준, 그리고 IB 4기 선배·담당 선생님·졸업생의 실제 인터뷰</p>
+          <p class="site-sub">과목별 SL·HL 평가 구조, 45점 구성과 이수 기준, 그리고 IB 4기 선배·담당 선생님·3기 졸업생의 실제 인터뷰</p>
           <p class="credit">제작 · 조영제 (포산고 IB DP)</p>
         </button>
         <div class="header-controls">
@@ -1457,6 +1481,7 @@
           </div>
         </div>
       </div>
+      <p class="accuracy-note">이 앱의 인터뷰는 <b>IB 4기 선배와 담당 선생님, 3기 졸업생</b>에게 들은 내용입니다. 과정과 개설 과목은 기수마다 바뀌므로, 지금 기준과 다를 수 있고 <b>내용에 오류가 있을 수 있습니다.</b> 중요한 결정은 반드시 담당 선생님과 학교 안내로 확인하세요. 학교 공식 자료가 아닙니다.</p>
       <div class="primary-nav">
         <nav class="nav-pills" aria-label="주요 화면 전환">
           <button type="button" class="nav-pill" data-main-view="home" aria-current="true">평가 구조</button>
@@ -2566,7 +2591,7 @@ const CORES = [
 ];
 
 /* ==========================================================================
-   실제 인터뷰 아카이브 — IB 4기 선배 · 담당 선생님 · 졸업생
+   실제 인터뷰 아카이브 — IB 4기 선배 · 담당 선생님 · 3기 졸업생
    출처: 학예부 기자활동 인터뷰 기록 (2026). 이름은 성만 표기합니다.
 ========================================================================== */
 const INTERVIEWS = {
@@ -3037,6 +3062,58 @@ const GROUP_INFO = {
 /* ==========================================================================
    IB 용어집 (Glossary)
 ========================================================================== */
+
+/* ==========================================================================
+   지시어 (Command terms) — 시험 문제 첫 단어가 요구하는 답의 종류
+   분류 근거: IB의 평가목표(AO1 지식·이해 → AO2 적용·분석 → AO3 종합·평가)
+   정의는 IB 공식 문구를 그대로 옮기지 않고 한국어로 풀어 썼습니다.
+========================================================================== */
+const COMMAND_TERMS = [
+  { ao:'AO1', en:'Define',  ko:'정의하라',   desc:'용어의 정확한 뜻을 쓴다.', tip:'예시나 부연 설명은 점수에 들어가지 않는다. 한 문장이면 충분하다.' },
+  { ao:'AO1', en:'State',   ko:'쓰라',       desc:'이름·값·답만 쓴다.', tip:'풀이 과정이나 이유를 쓰지 않는다. 쓴다고 감점은 없지만 시간을 버린다.' },
+  { ao:'AO1', en:'List',    ko:'나열하라',   desc:'항목을 차례로 적는다.', tip:'문장으로 풀어 쓰지 말고 항목만 적는다.' },
+  { ao:'AO1', en:'Identify',ko:'식별하라',   desc:'주어진 자료나 보기에서 답을 골라 지목한다.', tip:'자료 밖에서 끌어오지 않는다.' },
+  { ao:'AO1', en:'Outline', ko:'개요를 쓰라',desc:'핵심만 간략히 쓴다.', tip:'Describe보다 짧다. 여기에 길게 쓰면 뒤 문제 시간을 잃는다.' },
+  { ao:'AO1', en:'Describe',ko:'기술하라',   desc:'무엇이 어떠한지 자세히 쓴다.', tip:'이유나 원인은 요구하지 않는다. 그건 Explain이다.' },
+  { ao:'AO1', en:'Label',   ko:'표시하라',   desc:'그림이나 도표에 이름표를 붙인다.', tip:'축 이름과 단위를 빠뜨리지 않는다.' },
+  { ao:'AO1', en:'Draw',    ko:'그려라',     desc:'자와 연필로 정확하게 그린다.', tip:'축·눈금·단위를 포함한다. 손대중으로 그리는 것은 Sketch다.' },
+  { ao:'AO1', en:'Measure', ko:'측정하라',   desc:'기기로 값을 얻는다.', tip:'측정 기기의 최소 눈금에 맞춰 유효숫자를 쓴다.' },
+  { ao:'AO1', en:'Estimate',ko:'어림하라',   desc:'근삿값을 구한다.', tip:'정확한 계산을 요구하지 않지만, 어떻게 어림했는지는 보여야 한다.' },
+
+  { ao:'AO2', en:'Explain', ko:'설명하라',   desc:'이유·원인·작동 방식까지 쓴다.', tip:'Describe와의 차이가 배점을 가른다. "왜"와 "어떻게"가 없으면 Describe 수준에 머문다.' },
+  { ao:'AO2', en:'Analyse', ko:'분석하라',   desc:'구성 요소로 나누고 요소 사이의 관계를 밝힌다.', tip:'나열에서 끝나면 안 된다. 요소들이 서로 어떻게 작용하는지를 써야 한다.' },
+  { ao:'AO2', en:'Compare', ko:'비교하라',   desc:'공통점을 쓴다.', tip:'차이점만 쓰면 요구를 벗어난다.' },
+  { ao:'AO2', en:'Contrast',ko:'대조하라',   desc:'차이점을 쓴다.', tip:'공통점만 쓰면 요구를 벗어난다.' },
+  { ao:'AO2', en:'Compare and contrast', ko:'비교·대조하라', desc:'공통점과 차이점을 모두 쓴다.', tip:'양쪽 대상을 끝까지 함께 다룬다. 한 대상을 다 쓰고 다른 대상을 따로 쓰면 점수가 깎인다.' },
+  { ao:'AO2', en:'Distinguish', ko:'구별하라', desc:'둘 사이의 구별되는 차이를 쓴다.', tip:'무엇이 어느 쪽 특징인지 분명히 대응시킨다.' },
+  { ao:'AO2', en:'Suggest', ko:'제안하라',   desc:'가능한 해답·가설·해결책을 내놓는다.', tip:'정답이 하나가 아니다. 타당하면 인정되므로 근거를 붙인다.' },
+  { ao:'AO2', en:'Interpret',ko:'해석하라',  desc:'자료가 무엇을 뜻하는지 읽어낸다.', tip:'자료를 그대로 옮겨 적는 것은 해석이 아니다.' },
+  { ao:'AO2', en:'Deduce',  ko:'추론하라',   desc:'주어진 정보로부터 결론을 끌어낸다.', tip:'어떤 정보에서 어떻게 나왔는지를 보여야 한다.' },
+  { ao:'AO2', en:'Determine',ko:'구하라',    desc:'계산이나 추론으로 값을 확정한다.', tip:'과정을 남긴다. 답만 맞아도 과정이 없으면 부분점수를 잃는다.' },
+  { ao:'AO2', en:'Calculate',ko:'계산하라',  desc:'수치 답을 구한다.', tip:'풀이 과정·단위·유효숫자를 함께 쓴다.' },
+  { ao:'AO2', en:'Show that',ko:'보여라',    desc:'주어진 결과에 도달하는 과정을 쓴다.', tip:'답이 이미 문제에 있으므로 과정 자체가 점수다. 답을 다시 쓰는 것으로는 점수가 없다.' },
+  { ao:'AO2', en:'Sketch',  ko:'개형을 그려라', desc:'대략적인 모양을 그린다.', tip:'정확한 눈금은 필요 없지만 축 이름·절편·극값 같은 핵심은 표시한다.' },
+  { ao:'AO2', en:'Annotate',ko:'주석을 달라',desc:'그림이나 그래프에 짧은 설명을 덧붙인다.', tip:'Label(이름표)보다 한 단계 더 — 설명이 들어가야 한다.' },
+  { ao:'AO2', en:'Predict', ko:'예측하라',   desc:'근거를 바탕으로 결과를 내다본다.', tip:'추측이 아니라 배운 원리에 근거해야 한다.' },
+  { ao:'AO2', en:'Apply',   ko:'적용하라',   desc:'배운 개념을 주어진 상황에 쓴다.', tip:'개념 설명만 하고 상황에 연결하지 않으면 점수가 안 된다.' },
+  { ao:'AO2', en:'Comment', ko:'논평하라',   desc:'주어진 자료에 대해 판단을 담아 서술한다.', tip:'요약이 아니라 판단이 들어가야 한다.' },
+
+  { ao:'AO3', en:'Discuss', ko:'논하라',     desc:'여러 입장·요인을 균형 있게 다룬다.', tip:'한쪽만 쓰면 상위 밴드에 가지 못한다. 반대 입장을 반드시 넣는다.' },
+  { ao:'AO3', en:'Evaluate',ko:'평가하라',   desc:'강점과 한계를 저울질해 판단을 내린다.', tip:'장단점을 나열만 하고 결론을 안 내면 감점이다. 마지막에 판단을 쓴다.' },
+  { ao:'AO3', en:'To what extent', ko:'어느 정도까지', desc:'주장을 어디까지 받아들일 수 있는지 근거를 들어 결론짓는다.', tip:'"어느 정도"에 답해야 한다. 예/아니오로 끝내지 않는다.' },
+  { ao:'AO3', en:'Justify', ko:'정당화하라', desc:'선택이나 결론을 뒷받침하는 타당한 근거를 댄다.', tip:'결론을 다시 말하는 것은 근거가 아니다.' },
+  { ao:'AO3', en:'Examine', ko:'검토하라',   desc:'전제와 상호관계를 드러내며 따져본다.', tip:'숨은 가정을 찾아내는 것이 핵심이다.' },
+  { ao:'AO3', en:'Recommend', ko:'권고하라', desc:'근거를 들어 가장 나은 방안을 제시한다.', tip:'대안을 검토한 뒤 하나를 고르고 이유를 쓴다.' },
+  { ao:'AO3', en:'Prove',   ko:'증명하라',   desc:'논리적 단계로 참임을 보인다.', tip:'수학에서 쓴다. 예시를 드는 것은 증명이 아니다.' },
+  { ao:'AO3', en:'Hence',   ko:'따라서',     desc:'바로 앞에서 구한 결과를 써서 다음을 구한다.', tip:'앞 결과를 쓰지 않고 새 방법으로 풀면 점수를 받지 못한다. "Hence or otherwise"라면 다른 방법도 허용된다.' }
+];
+
+const AO_INFO = {
+  AO1: { name: '지식·이해', en: 'Knowledge and understanding', desc: '배운 내용을 정확히 알고 있는지 묻는다. 짧게, 요구한 것만 쓴다.' },
+  AO2: { name: '적용·분석', en: 'Application and analysis',    desc: '아는 것을 주어진 상황에 적용하고 요소 사이의 관계를 밝히는지 묻는다.' },
+  AO3: { name: '종합·평가', en: 'Synthesis and evaluation',    desc: '여러 입장을 견주어 판단을 내리는지 묻는다. 배점이 가장 크고 결론이 반드시 필요하다.' }
+};
+
 const GLOSSARY = [
   { cat: '과정 전반', ko: '디플로마 프로그램', en: 'Diploma Programme (DP)', desc: 'IB의 고등학교 2년 과정. 6개 교과목과 Core(TOK·EE·CAS)로 구성되며 45점 만점으로 평가됩니다.' },
   { cat: '과정 전반', ko: '표준과정', en: 'Standard Level (SL)', desc: '권장 수업 시간 150시간 기준의 과정. 포산고에서는 3과목을 SL로 이수합니다.' },
@@ -4512,6 +4589,33 @@ function renderCombo() {
 let glossCat = 'ALL';
 let glossQuery = '';
 
+function commandTermsHTML(q) {
+  const list = COMMAND_TERMS.filter((c) =>
+    !q || (c.en + c.ko + c.desc + c.tip).toLowerCase().includes(q));
+  if (!list.length) return '<p class="nohit">검색 결과가 없습니다.</p>';
+  return '<div class="cmd-note"><strong>지시어가 답의 종류를 정합니다</strong>' +
+    'IB 시험 문제의 첫 단어가 지시어(Command term)입니다. 같은 단원이라도 Outline이면 짧게, Evaluate면 판단까지 써야 합니다. ' +
+    '요구한 것보다 적게 쓰면 상위 밴드에 가지 못하고, 많이 쓰면 다음 문제 시간을 잃습니다. ' +
+    '아래는 평가목표(AO) 단계별로 묶은 것으로, AO1에서 AO3으로 갈수록 요구 수준이 올라갑니다.</div>' +
+    '<div class="cmd-note"><strong>확인할 것</strong>' +
+    '모든 과목에 똑같이 적용되는 단일 공식 목록은 없습니다. IB는 과목 전반에 공통된 의미를 두지만, 실제 기준은 각 과목 최신 가이드의 용어집입니다. ' +
+    '아래 설명은 그 공통 의미를 한국어로 풀어 쓴 것이므로, 본인 과목 가이드와 선생님 안내를 함께 확인하세요.</div>' +
+    ['AO1', 'AO2', 'AO3'].map((ao) => {
+      const items = list.filter((c) => c.ao === ao);
+      if (!items.length) return '';
+      const info = AO_INFO[ao];
+      return '<section class="' + ao.toLowerCase() + '">' +
+        '<div class="ao-head"><h3><span class="ao-badge">' + ao + '</span>' + esc(info.name) +
+        ' <span class="ao-en">' + esc(info.en) + '</span></h3><p>' + esc(info.desc) + '</p></div>' +
+        '<div class="cmd-grid">' + items.map((c) =>
+          '<article class="cmd-card"><div class="cmd-en">' + esc(c.en) + '</div>' +
+          '<div class="cmd-ko">' + esc(c.ko) + '</div>' +
+          '<p class="cmd-desc">' + esc(c.desc) + '</p>' +
+          '<p class="cmd-tip"><b>주의</b> ' + esc(c.tip) + '</p></article>').join('') +
+        '</div></section>';
+    }).join('');
+}
+
 function renderGlossary() {
   const cats = [...new Set(GLOSSARY.map((g) => g.cat))];
   const q = glossQuery.toLowerCase();
@@ -4521,7 +4625,10 @@ function renderGlossary() {
 
   $('#glossFilters').innerHTML =
     '<button type="button" data-gloss-cat="ALL" aria-pressed="' + (glossCat === 'ALL') + '">전체 ' + GLOSSARY.length + '</button>' +
-    cats.map((c) => '<button type="button" data-gloss-cat="' + esc(c) + '" aria-pressed="' + (glossCat === c) + '">' + esc(c) + '</button>').join('');
+    cats.map((c) => '<button type="button" data-gloss-cat="' + esc(c) + '" aria-pressed="' + (glossCat === c) + '">' + esc(c) + '</button>').join('') +
+    '<button type="button" data-gloss-cat="CMD" aria-pressed="' + (glossCat === 'CMD') + '">지시어 ' + COMMAND_TERMS.length + '</button>';
+
+  if (glossCat === 'CMD') { $('#glossBody').innerHTML = commandTermsHTML(q); return; }
 
   $('#glossBody').innerHTML = list.length
     ? cats.filter((c) => list.some((g) => g.cat === c)).map((c) =>
