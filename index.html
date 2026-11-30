@@ -34,6 +34,8 @@
     --sl-soft: #d6f1ed;
     --hl: #1e3a8a;
     --hl-soft: #dce6fb;
+    --en: #1d6fd8;
+    --en-soft: #dbeafe;
     --focus: #1d2230;
     --radius: 14px;
     --shadow: 0 2px 10px rgba(29, 34, 48, 0.04);
@@ -60,6 +62,8 @@
       --sl-soft: #153734;
       --hl: #8ab4f8;
       --hl-soft: #1c2d4e;
+      --en: #5aa9ff;
+      --en-soft: #16304f;
       --focus: #ece9e2;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
       --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -85,6 +89,8 @@
     --sl-soft: #153734;
     --hl: #8ab4f8;
     --hl-soft: #1c2d4e;
+    --en: #5aa9ff;
+    --en-soft: #16304f;
     --focus: #ece9e2;
     --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -1359,6 +1365,20 @@
   .pick.on b { color: var(--bg); opacity: .8; }
   .pick.notoffered { opacity: .55; border-style: dashed; }
   .pick.blocked { opacity: .5; border-style: dashed; border-color: var(--ia); }
+  .chip.en { background: var(--en-soft); color: var(--en); border: 1px solid var(--en); font-weight: 800; }
+  .dot.en { background: var(--en); }
+  .card-en-taught { border-top: 3px solid var(--en); }
+  .en-dot {
+    font-size: 9.5px; font-weight: 900; letter-spacing: .02em;
+    background: var(--en-soft); color: var(--en); padding: 2px 5px; border-radius: 4px;
+  }
+  .pick.on .en-dot { background: rgba(255,255,255,.2); color: var(--bg); }
+  .en-callout {
+    margin: 12px 0 0; padding: 12px 16px; border-radius: 0 10px 10px 0;
+    background: var(--en-soft); border-left: 4px solid var(--en);
+    font-size: 14px; line-height: 1.6; color: var(--ink);
+  }
+  .en-callout strong { display: block; color: var(--en); margin-bottom: 3px; font-size: 13.5px; }
   .xmark { font-size: 11px; font-weight: 700; color: var(--ia); }
   .fit {
     font-size: 10.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px;
@@ -1449,6 +1469,7 @@
           <span><i class="dot ext"></i>외부 과제</span>
           <span><i class="dot ia"></i>내부평가(IA)</span>
           <span><i class="dot cas"></i>CAS</span>
+          <span><i class="dot en"></i>영어로 배우는 과목</span>
         </div>
       </div>
     </div>
@@ -1993,8 +2014,8 @@ const SUBJECTS = [
     }
   },
   {
-    id: 'chem', name: '화학', en: 'Chemistry (Group 4 · 2025 개정)',
-    summary: 'Structure(구조)와 Reactivity(반응성) 두 축으로 개편된 2025 교육과정 기준입니다. SL은 3시간(105점), HL은 4시간 30분(165점)이며 두 과정 모두 계산기와 데이터 북릿을 사용합니다.',
+    id: 'chem', name: '화학', en: 'Chemistry (Group 4 · 2025 개정 · IB 6기부터 영어 수업)',
+    summary: 'Structure(구조)와 Reactivity(반응성) 두 축으로 개편된 2025 교육과정 기준입니다. 포산고에서는 IB 6기부터 화학을 영어로 배웁니다. SL은 3시간(105점), HL은 4시간 30분(165점)이며 두 과정 모두 계산기와 데이터 북릿을 사용합니다.',
     scopeCommon: ['Structure 1 입자 모형 (Models of the particulate nature of matter)', 'Structure 2 결합과 구조 (Models of bonding and structure)', 'Structure 3 물질의 분류 (Classification of matter)', 'Reactivity 1 반응의 원동력 (What drives chemical reactions?)', 'Reactivity 2 반응의 양·속도·정도 (How much, how fast and how far?)', 'Reactivity 3 반응 메커니즘 (What are the mechanisms of chemical change?)'],
     scopeHLOnly: ['HL 심화 (Additional higher level · AHL): 전이금속 (Transition metals)·혼성오비탈 (Hybridization)·깁스 자유에너지와 평형상수 (Gibbs energy and K)·유기반응 메커니즘 (Organic reaction mechanisms)'],
     diffSummary: {
@@ -2237,7 +2258,7 @@ const SUBJECTS = [
     }
   },
   {
-    id: 'theatre', name: '영어연극', en: 'Theatre (Group 6 · SL 단독 개설)',
+    id: 'theatre', name: '영어연극', en: 'Theatre (Group 6 · SL 단독 개설 · 영어 수업)',
     summary: '지필고사(EA)가 전혀 없는 100% 과제·창작형 예술 교과입니다. 연기를 전공하지 않아도 괜찮지만, 3개의 방대한 영어 창작·연구 포트폴리오를 꾸준히 작성해야 하는 철저한 자기관리형 과목입니다.',
     scopeCommon: ['Theatre in context · 연극의 맥락', 'Theatre processes · 연극 창작 과정', 'Presenting theatre · 연극의 무대 구현', 'World theatre traditions · 세계 연극 전통'],
     diffSummary: {
@@ -2500,7 +2521,7 @@ const CORES = [
   {
     id: 'ee', name: 'EE 소논문', en: 'Extended Essay (Core)', badge: 'Core · A~E 등급', chipCls: 'core',
     summary: '학생이 직접 선택한 주제에 대해 4,000단어 이내의 독립적인 학술 연구 논문을 작성하는 외부평가 과제입니다. TOK 등급과 합산되어 최대 3점의 Core 점수를 부여합니다.',
-    scope: ['교과중심 경로 (Subject-focused pathway)', '교과통합 경로 (Interdisciplinary pathway · 2027 개정)', '성찰 및 진도 양식 (RPF · 성찰문 500단어 이내)', '필수 성찰 세션 3회 · 최종 성찰 세션은 최종 인터뷰(Viva voce) 형식'],
+    scope: ['교과중심 경로 (Subject-focused pathway)', '교과통합 경로 (Interdisciplinary pathway · 2027 개정)', '작성 언어: 융합은 영어 · English B는 영어 · 화학은 영어 가능', '성찰 및 진도 양식 (RPF · 성찰문 500단어 이내)', '필수 성찰 세션 3회 · 최종 성찰 세션은 최종 인터뷰(Viva voce) 형식'],
     note: '2027년 시험부터 새 평가기준(총 30점 만점, 기준 D 논의와 평가가 8점으로 최고 배점)이 적용됩니다. 2026년 11월 세션까지는 구 기준 34점 만점입니다. 디플로마를 취득하려면 소논문 성적이 D 이상이어야 합니다. 이 항목은 IB 공식 「소논문 가이드」(2027년 시험부터 적용, 2025년 2월 발행 한국어판)로 확인했습니다.',
     kpis: [['4,000단어', '논문 최대 분량'], ['30점 (구 34점)', '채점 만점'], ['약 40시간', '권장 연구 시간'], ['D 이상', '디플로마 취득 조건']],
     parts: [
@@ -2961,6 +2982,35 @@ const GROUP_NAMES = {
   5: 'Group 5 · 수학 (Mathematics)',
   6: 'Group 6 · 예술 (The arts)'
 };
+/* 영어로 수업하는 과목 (포산고) */
+const EN_TAUGHT = {
+  englishb: { label: '영어 수업', note: '수업과 평가 전부 영어로 진행됩니다.' },
+  theatre:  { label: '영어 수업', note: '작문과 발표를 모두 영어로 하는 과목입니다.' },
+  chem:     { label: '영어 수업', note: 'IB 6기부터 화학을 영어로 배웁니다. 그 이전 기수는 한국어 수업이었습니다.', since: 'IB 6기부터' }
+};
+const isEnTaught = (id) => Boolean(EN_TAUGHT[id]);
+
+/* EE 작성 언어 (포산고 기준) */
+const EE_LANGUAGE = [
+  { path: '교과통합 경로 (융합)', lang: 'en', langLabel: '영어', desc: '두 과목을 엮는 융합 소논문은 영어로 작성합니다.' },
+  { path: '교과중심 — English B', lang: 'en', langLabel: '영어', desc: 'English B로 소논문을 쓰면 영어로 작성해야 합니다.' },
+  { path: '교과중심 — 화학', lang: 'both', langLabel: '한국어 또는 영어', desc: '화학은 영어로 작성하는 것도 가능합니다. IB 6기부터 화학 수업이 영어로 진행되는 것과 이어집니다.' },
+  { path: '교과중심 — 그 외 과목', lang: 'ko', langLabel: '해당 과목 수업 언어', desc: '수업을 한국어로 하는 과목은 한국어로 작성합니다. 영어연극처럼 영어로 진행하는 과목은 담당 선생님께 확인하세요.' }
+];
+
+function eeLanguageHTML() {
+  return '<section class="phase"><div class="phase-title"><span class="n">작성 언어</span>' +
+    '<h3>소논문을 어떤 언어로 쓰는가</h3>' +
+    '<small>포산고 기준입니다. 최종 확인은 지도교사와 함께 하세요.</small></div>' +
+    '<div class="scroll-x"><table class="matrix"><thead><tr>' +
+    '<th class="left">경로 · 과목</th><th>작성 언어</th><th class="left">설명</th></tr></thead><tbody>' +
+    EE_LANGUAGE.map((r) =>
+      '<tr><th class="left">' + esc(r.path) + '</th>' +
+      '<td><span class="chip ' + (r.lang === 'ko' ? 'core' : 'en') + '">' + esc(r.langLabel) + '</span></td>' +
+      '<td class="left" style="font-size:13.5px">' + esc(r.desc) + '</td></tr>').join('') +
+    '</tbody></table></div></section>';
+}
+
 const GROUP_INFO = {
   langlit:   { group: 1, offered: ['HL'] },
   englishb:  { group: 2, offered: ['SL', 'HL'] },
@@ -2982,6 +3032,7 @@ const GLOSSARY = [
   { cat: '과정 전반', ko: '심화과정', en: 'Higher Level (HL)', desc: '권장 수업 시간 240시간 기준의 심화 과정. 포산고에서는 3과목을 HL로 이수합니다. IB 규정상으로는 4과목까지 가능하지만 본교는 3과목으로 운영합니다.' },
   { cat: '과정 전반', ko: 'HL 심화 범위', en: 'Additional Higher Level (AHL)', desc: 'SL 범위에 더해 HL에서만 배우는 추가 내용. 과학·수학 과목에서 자주 쓰이는 표현입니다.' },
   { cat: '과정 전반', ko: '시험 세션', en: 'Examination session', desc: 'IB 공식 시험이 치러지는 시기. 5월(May)과 11월(November) 두 번이며 한국은 보통 11월 세션입니다.' },
+  { cat: '과정 전반', ko: '영어로 배우는 과목', en: 'English-medium subjects', desc: '포산고에서 수업과 평가를 영어로 진행하는 과목입니다. 영어 B와 영어연극은 본래 영어로 진행하며, 화학은 IB 6기부터 영어로 배웁니다. 앱 안에서는 파란색 표시로 구분했습니다.' },
   { cat: '과정 전반', ko: '교과군', en: 'Subject group', desc: 'Group 1~6으로 나뉜 교과 분류. Group 1~5에서 각각 1과목씩 고르고, 6번째는 Group 6 또는 Group 1~4에서 한 과목 더 고릅니다. 포산고는 Group 1이 한국어 A: 언어와 문학 HL 하나뿐이므로 전원 고정이며, 영어 B HL과 수학 AA HL은 둘 중 하나만 들을 수 있습니다.' },
   { cat: '과정 전반', ko: '학문적 정직성', en: 'Academic honesty / Academic integrity', desc: '표절·대필·데이터 조작을 금지하는 IB의 핵심 규정. 위반 시 해당 과목 점수가 무효가 될 수 있습니다.' },
 
@@ -3003,6 +3054,7 @@ const GLOSSARY = [
   { cat: 'Core (TOK·EE·CAS)', ko: '지식전시회', en: 'TOK Exhibition', desc: '35개 IA 프롬프트 중 하나를 골라 실제 오브젝트 3개로 연결해 설명하는 과제. 해설 합계 950단어 이내입니다. 프롬프트 전체 목록은 TOK 상세 화면에 있습니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '지정 제목', en: 'Prescribed Titles (PT)', desc: 'IB가 세션마다 발표하는 TOK 에세이 제목 6개. 이 중 하나를 골라 1,600단어 이내로 씁니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '소논문', en: 'Extended Essay (EE)', desc: '본인이 고른 주제로 쓰는 4,000단어 이내의 독립 연구 논문. 외부 채점관이 채점합니다.' },
+  { cat: 'Core (TOK·EE·CAS)', ko: '소논문 작성 언어', en: 'Language of the extended essay', desc: '포산고 기준으로 교과통합(융합) 경로는 영어, English B는 영어로 작성합니다. 화학은 영어로 작성하는 것도 가능합니다. 그 밖의 과목은 해당 과목의 수업 언어를 따르니 지도교사에게 확인하세요.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '연구 질문', en: 'Research Question (RQ)', desc: 'EE와 IA의 출발점이 되는 질문. 예·아니오로 끝나지 않고 범위가 좁을수록 좋습니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '지도교사', en: 'Supervisor', desc: 'EE 작성을 지도하는 교사. 공식 성찰 면담 3회를 함께 진행합니다.' },
   { cat: 'Core (TOK·EE·CAS)', ko: '성찰 및 진도 양식', en: 'RPF (Reflections and Progress Form)', desc: 'EE 성찰문 500단어 이내를 기록해 제출하는 양식입니다. 2027년 시험부터 쓰이는 이름이며, 그 이전에는 RPPF로 불렸습니다. 평가 기준 E는 이 성찰문에만 적용됩니다.' },
@@ -3457,8 +3509,10 @@ function subjectCardHTML(s, lvl) {
     ? '<strong>지필 시험 없음</strong> · 100% 포트폴리오 평가'
     : '<strong>시험지 ' + ld.papers + '개</strong> · ' + fmtMin(examMin(ld.parts)) + ' · IA ' + weightOf(ld.parts, 'ia') + '%';
   const ivCount = (INTERVIEWS[lvlKey(s.id, lvl)] || []).length;
-  return '<button type="button" class="card card-' + lvl.toLowerCase() + '" data-route="' + lvlKey(s.id, lvl) + '">' +
+  const en = EN_TAUGHT[s.id];
+  return '<button type="button" class="card card-' + lvl.toLowerCase() + (en ? ' card-en-taught' : '') + '" data-route="' + lvlKey(s.id, lvl) + '">' +
     '<div class="card-head"><span class="card-name">' + esc(s.name) + '</span>' +
+    (en ? '<span class="chip en" title="' + esc(en.note) + '">' + esc(en.since || en.label) + '</span>' : '') +
     '<span class="chip ' + lvl.toLowerCase() + '">' + lvl + '</span></div>' +
     '<div class="card-en">' + esc(s.en) + '</div>' +
     barHTML(ld.parts, false) +
@@ -3523,7 +3577,8 @@ function renderAllCompareTable() {
       ? '<button type="button" class="tbl-jump ' + lvl.toLowerCase() + '" data-route="' + lvlKey(s.id, lvl) + '">' +
         (ld.papers === 0 ? '지필 없음 · 포트폴리오 100%' : '시험 ' + ld.papers + '개 · ' + fmtMin(examMin(ld.parts)) + ' · IA ' + weightOf(ld.parts, 'ia') + '%') + '</button>'
       : '<span style="font-size:12.5px;color:var(--muted)">' + (lvl === 'SL' ? 'HL' : 'SL') + ' 단독 개설</span>';
-    return '<tr><th class="left">' + esc(s.name) + '</th><td>' + cell(sl, 'SL') + '</td><td>' + cell(hl, 'HL') + '</td>' +
+    const enb = EN_TAUGHT[s.id] ? ' <span class="chip en">' + esc(EN_TAUGHT[s.id].since || EN_TAUGHT[s.id].label) + '</span>' : '';
+    return '<tr><th class="left">' + esc(s.name) + enb + '</th><td>' + cell(sl, 'SL') + '</td><td>' + cell(hl, 'HL') + '</td>' +
       '<td class="left" style="font-size:13.5px">' + esc(hl ? s.cardDiff.HL : s.cardDiff.SL) + '</td></tr>';
   }).join('');
   $('#all-cmp-table').innerHTML =
@@ -3811,6 +3866,7 @@ function renderDetail(route) {
   if (parsed.kind === 'core') {
     const core = CORES.find((c) => c.id === parsed.id);
     const extra = (core.id === 'tok' ? tokPromptsHTML() : '') +
+      (core.id === 'ee' ? eeLanguageHTML() : '') +
       (core.extraType === 'tok-ee' ? tokEeMatrixHTML() : (core.extraType === 'cas-lo' ? casOutcomesHTML() : ''));
     $('#detail-body').innerHTML =
       '<div class="detail-hero">' +
@@ -3846,12 +3902,14 @@ function renderDetail(route) {
   $('#detail-body').innerHTML =
     '<div class="detail-hero">' +
       '<div class="d-top-row"><div class="d-head"><h1>' + esc(sub.name) + ' · ' + lvl + '</h1>' +
-      '<span class="chip ' + lvl.toLowerCase() + '">' + (lvl === 'SL' ? 'SL 표준과정' : 'HL 심화과정') + '</span></div>' +
+      '<span class="chip ' + lvl.toLowerCase() + '">' + (lvl === 'SL' ? 'SL 표준과정' : 'HL 심화과정') + '</span>' +
+      (EN_TAUGHT[sub.id] ? '<span class="chip en">' + esc(EN_TAUGHT[sub.id].since || EN_TAUGHT[sub.id].label) + '</span>' : '') + '</div>' +
       (hasOther
         ? '<button type="button" class="switch-lvl to-' + otherLvl.toLowerCase() + '" data-route="' + lvlKey(sub.id, otherLvl) + '">' + esc(sub.name) + ' ' + otherLvl + '로 전환 →</button>'
         : '<span style="font-size:13px;color:var(--muted);font-weight:700">' + lvl + ' 단독 개설 교과</span>') +
       '</div>' +
       '<div class="d-en">' + esc(sub.en) + '</div><p class="d-sum">' + esc(sub.summary) + '</p>' +
+      (EN_TAUGHT[sub.id] ? '<div class="en-callout"><strong>영어로 배우는 과목</strong>' + esc(EN_TAUGHT[sub.id].note) + '</div>' : '') +
       '<div class="diff-callout ' + lvl.toLowerCase() + '"><strong>' + (lvl === 'SL' ? 'SL(표준과정) 핵심 특징' : 'HL(심화과정) 핵심 특징') + '</strong>' + esc(sub.diffSummary[lvl]) + '</div>' +
       '<div class="kpis">' + kpis.map(([v, l]) => '<div class="kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('') + '</div>' +
       barHTML(ld.parts, true) +
@@ -4379,7 +4437,7 @@ function renderCombo() {
       return '<button type="button" class="pick' + (on ? ' on' : '') + (off ? ' notoffered' : '') + (blocked ? ' blocked' : '') +
         '" data-combo="' + key + '" aria-pressed="' + on + '" title="' +
         (off ? '본교 미개설' : (blocked ? '영어 B HL과 수학 AA HL은 택 1입니다' : esc(s.en))) + '">' +
-        esc(s.name) + ' <b>' + lv + '</b>' + badge +
+        esc(s.name) + ' <b>' + lv + '</b>' + (isEnTaught(s.id) ? '<span class="en-dot" title="영어로 배우는 과목">EN</span>' : '') + badge +
         (off ? '<span class="xmark">미개설</span>' : '') +
         (blocked ? '<span class="xmark">택1 충돌</span>' : '') + '</button>';
     }).join('')).join('');
