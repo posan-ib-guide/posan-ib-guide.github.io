@@ -1,14 +1,14 @@
 /* IB DP 통합 가이드북 — 오프라인 지원 서비스 워커 */
-const CACHE = 'ib-dp-guide-v12';
+const CACHE = 'ib-dp-guide-v13';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png',
-  './favicon-32.png'
+  './icon-192-v2.png',
+  './icon-512-v2.png',
+  './icon-maskable-512-v2.png',
+  './apple-touch-icon-v2.png',
+  './favicon-32-v2.png'
 ];
 
 self.addEventListener('install', (e) => {
