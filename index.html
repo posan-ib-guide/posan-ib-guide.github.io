@@ -1461,6 +1461,13 @@
   .accuracy-note p { margin: 0; }
   .accuracy-note b { color: #c5221f; font-weight: 900; }
   .accuracy-note .an-check { margin-top: 7px; padding-top: 7px; border-top: 1px dashed #e8a29d; font-weight: 700; }
+  .accuracy-note .an-report { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    padding: 8px 14px; border-radius: 8px; background: #d93025; color: #fff; font-weight: 800;
+    font-size: 13.5px; text-decoration: none; }
+  .accuracy-note .an-report:hover, .accuracy-note .an-report:focus-visible { background: #b3261e; }
+  [data-theme="dark"] .accuracy-note .an-report { background: #ff6b5e; color: #2a0b09; }
+  footer .footer-report a { color: #d93025; font-weight: 800; }
+  [data-theme="dark"] footer .footer-report a { color: #ff8a80; }
   [data-theme="dark"] .accuracy-note { background: #3a1414; border-color: #ff6b5e; color: #ffd9d5; }
   [data-theme="dark"] .accuracy-note .an-title, [data-theme="dark"] .accuracy-note b { color: #ff8a80; }
   [data-theme="dark"] .accuracy-note .an-icon { background: #ff6b5e; color: #2a0b09; }
@@ -1470,6 +1477,8 @@
     :root:not([data-theme="light"]) .accuracy-note .an-title, :root:not([data-theme="light"]) .accuracy-note b { color: #ff8a80; }
     :root:not([data-theme="light"]) .accuracy-note .an-icon { background: #ff6b5e; color: #2a0b09; }
     :root:not([data-theme="light"]) .accuracy-note .an-check { border-top-color: #7a2c26; }
+    :root:not([data-theme="light"]) .accuracy-note .an-report { background: #ff6b5e; color: #2a0b09; }
+    :root:not([data-theme="light"]) footer .footer-report a { color: #ff8a80; }
   }
   .theme-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   @media (max-width: 580px) { .theme-seg { width: 100%; justify-content: center; } }
@@ -1501,6 +1510,7 @@
         <p class="an-title"><span class="an-icon" aria-hidden="true">!</span>꼭 읽어주세요 — 오류가 있을 수 있습니다</p>
         <p>이 앱은 <b>학교 공식 자료가 아닙니다.</b> 인터뷰는 IB 4기 선배·담당 선생님·3기 졸업생에게 들은 내용이고, 과정과 개설 과목은 기수마다 바뀌므로 <b>지금 기준과 다를 수 있습니다.</b></p>
         <p class="an-check">과목 선택 등 중요한 결정은 반드시 담당 선생님과 학교 공식 안내로 직접 확인하세요.</p>
+        <a class="an-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">틀린 내용을 발견하면 알려주세요 <span aria-hidden="true">→</span></a>
       </div>
       <div class="primary-nav">
         <nav class="nav-pills" aria-label="주요 화면 전환">
@@ -1784,6 +1794,7 @@
   <footer>
     <h2>기준과 출처</h2>
     <p><strong>제작 · 조영제</strong> — 포산고등학교 IB DP 재학생. 인터뷰 진행과 자료 정리, 화면 구성을 직접 했습니다.</p>
+    <p class="footer-report">틀린 내용이나 어색한 표현은 <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">오류 제보 폼</a>으로 알려주세요. 이름과 이메일은 받지 않습니다.</p>
     <p>과목별 평가 구조는 2026~2027년 IB DP 시험 세션 기준(과학 2025 개정, 경제 2022 개정, 언어 B 2020 평가 모델, EE 2027 개정 30점 및 현행 34점 기준)으로 정리했습니다. 선배·선생님·졸업생 인터뷰는 학예부 기자활동으로 직접 진행한 인터뷰 기록이며, 개인정보 보호를 위해 이름은 성만 표기했습니다. EA 예시 문항은 저작권 보호를 위해 IB 공식 Command Term과 채점 기준 구조를 본떠 새로 구성한 변형 문항입니다.</p>
     <ul>
       <li>IB DP Assessment Principles &amp; Practices / DP 이수 기준</li>
