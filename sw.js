@@ -1,5 +1,5 @@
 /* IB DP 통합 가이드북 — 오프라인 지원 서비스 워커 */
-const CACHE = 'ib-dp-guide-v15';
+const CACHE = 'ib-dp-guide-v16';
 const ASSETS = [
   './',
   './index.html',
