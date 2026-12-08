@@ -114,15 +114,20 @@
 
   /* Sticky Top Header & Primary Nav */
   .site-header {
+    margin: 0 -18px;
+    padding: 14px 18px 6px;
+  }
+  /* 스크롤하면 머리말은 사라지고 메뉴 한 줄만 위에 남습니다 */
+  .nav-sticky {
     position: sticky;
     top: 0;
     z-index: 40;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    margin: 0 -18px 18px;
+    padding: 8px 18px;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
-    margin: 0 -18px 22px;
-    padding: 14px 18px 12px;
   }
   .header-inner { max-width: 1124px; margin: 0 auto; }
   .header-top {
@@ -202,21 +207,17 @@
   .theme-btn:hover { border-color: var(--muted); }
 
   /* Top Primary Navigation Bar */
-  .primary-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--line);
-  }
+  .primary-nav { max-width: 1124px; margin: 0 auto; }
   .nav-pills {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 7px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
   }
+  .nav-pills::-webkit-scrollbar { display: none; }
   .nav-pill {
     appearance: none;
     font: inherit;
@@ -228,6 +229,8 @@
     border: 1.5px solid var(--line);
     border-radius: 999px;
     padding: 7px 15px;
+    white-space: nowrap;
+    flex: none;
     transition: all 0.15s ease;
   }
   .nav-pill:hover { border-color: var(--muted); }
@@ -237,6 +240,7 @@
     border-color: var(--ink);
   }
 
+  #view-home > .legend { margin: 0 0 14px; }
   .legend {
     display: flex;
     flex-wrap: wrap;
@@ -1330,6 +1334,7 @@
 
   /* 설치형(standalone) 실행 시 노치·홈 인디케이터 영역 확보 */
   .site-header { padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  @media (display-mode: standalone) { .nav-sticky { padding-top: calc(8px + env(safe-area-inset-top, 0px)); } }
   .wrap {
     padding-left: calc(18px + env(safe-area-inset-left, 0px));
     padding-right: calc(18px + env(safe-area-inset-right, 0px));
@@ -1451,11 +1456,11 @@
     .gloss-grid { grid-template-columns: 1fr; }
     .diff-row { grid-template-columns: 1fr; gap: 3px; }
   }
-  .accuracy-note { margin: 0 0 16px; padding: 14px 16px 14px 18px; border-radius: 10px;
+  .accuracy-note { margin: 12px 0 4px; padding: 10px 14px; border-radius: 10px;
     background: #fdecec; border: 2px solid #d93025; border-left-width: 6px;
     font-size: 13.5px; line-height: 1.65; color: #4a1512; }
-  .accuracy-note .an-title { display: flex; align-items: center; gap: 7px; margin: 0 0 6px;
-    font-size: 15px; font-weight: 900; color: #c5221f; letter-spacing: -.02em; }
+  .accuracy-note .an-title { display: flex; align-items: center; gap: 7px; margin: 0 0 3px;
+    font-size: 14.5px; font-weight: 900; color: #c5221f; letter-spacing: -.02em; }
   .accuracy-note .an-icon { display: inline-grid; place-items: center; width: 22px; height: 22px;
     border-radius: 50%; background: #d93025; color: #fff; font-size: 14px; font-weight: 900; flex: none; }
   .accuracy-note p { margin: 0; }
@@ -1467,6 +1472,14 @@
   .accuracy-note .an-report:hover, .accuracy-note .an-report:focus-visible { background: #b3261e; }
   [data-theme="dark"] .accuracy-note .an-report { background: #ff6b5e; color: #2a0b09; }
   footer .footer-report a { color: #d93025; font-weight: 800; }
+  .accuracy-note .an-link { color: #c5221f; font-weight: 800; white-space: nowrap; }
+  [data-theme="dark"] .accuracy-note .an-link { color: #ff8a80; }
+  .an-slim { display: none; margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+  .an-slim a { color: #c5221f; font-weight: 700; }
+  [data-theme="dark"] .an-slim a { color: #ff8a80; }
+  /* 빨간 공지는 대문에서만, 다른 화면에는 한 줄 */
+  body[data-view]:not([data-view="home"]) .accuracy-note { display: none; }
+  body[data-view]:not([data-view="home"]) .an-slim { display: block; }
   [data-theme="dark"] footer .footer-report a { color: #ff8a80; }
   [data-theme="dark"] .accuracy-note { background: #3a1414; border-color: #ff6b5e; color: #ffd9d5; }
   [data-theme="dark"] .accuracy-note .an-title, [data-theme="dark"] .accuracy-note b { color: #ff8a80; }
@@ -1479,6 +1492,8 @@
     :root:not([data-theme="light"]) .accuracy-note .an-check { border-top-color: #7a2c26; }
     :root:not([data-theme="light"]) .accuracy-note .an-report { background: #ff6b5e; color: #2a0b09; }
     :root:not([data-theme="light"]) footer .footer-report a { color: #ff8a80; }
+    :root:not([data-theme="light"]) .accuracy-note .an-link,
+    :root:not([data-theme="light"]) .an-slim a { color: #ff8a80; }
   }
   .theme-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   @media (max-width: 580px) { .theme-seg { width: 100%; justify-content: center; } }
@@ -1491,7 +1506,6 @@
     <div class="header-inner">
       <div class="header-top">
         <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="홈으로 이동">
-          <p class="eyebrow">IB Diploma Programme · 과목별 SL/HL · Core · 실제 인터뷰</p>
           <h1 class="site-title">IB DP 통합 가이드북</h1>
           <p class="site-sub">과목별 SL·HL 평가 구조, 45점 구성과 이수 기준, 그리고 IB 4기 선배·담당 선생님·3기 졸업생의 실제 인터뷰</p>
           <p class="credit">제작 · 조영제 (포산고 IB DP)</p>
@@ -1507,12 +1521,15 @@
         </div>
       </div>
       <div class="accuracy-note" role="note" aria-label="정확성 안내">
-        <p class="an-title"><span class="an-icon" aria-hidden="true">!</span>꼭 읽어주세요 — 오류가 있을 수 있습니다</p>
-        <p>이 앱은 <b>학교 공식 자료가 아닙니다.</b> 인터뷰는 IB 4기 선배·담당 선생님·3기 졸업생에게 들은 내용이고, 과정과 개설 과목은 기수마다 바뀌므로 <b>지금 기준과 다를 수 있습니다.</b></p>
-        <p class="an-check">과목 선택 등 중요한 결정은 반드시 담당 선생님과 학교 공식 안내로 직접 확인하세요.</p>
-        <a class="an-report" href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">틀린 내용을 발견하면 알려주세요 <span aria-hidden="true">→</span></a>
+        <p class="an-title"><span class="an-icon" aria-hidden="true">!</span>학교 공식 자료가 아니며, 지금 기준과 다를 수 있습니다</p>
+        <p>중요한 결정은 반드시 담당 선생님께 확인하세요. <a class="an-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">틀린 내용 제보 →</a></p>
       </div>
-      <div class="primary-nav">
+      <p class="an-slim">비공식 자료 · 오류가 있을 수 있습니다 · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">제보</a></p>
+    </div>
+  </header>
+
+  <div class="nav-sticky">
+    <div class="primary-nav">
         <nav class="nav-pills" aria-label="주요 화면 전환">
           <button type="button" class="nav-pill" data-main-view="home" aria-current="true">평가 구조</button>
           <button type="button" class="nav-pill" data-main-view="combo" aria-current="false">과목 조합</button>
@@ -1523,7 +1540,15 @@
           <button type="button" class="nav-pill" data-main-view="resources" aria-current="false">IA·EE 주제와 자료</button>
           <button type="button" class="nav-pill" data-main-view="glossary" aria-current="false">용어집</button>
         </nav>
-        <div class="legend" aria-label="색상 범례">
+    </div>
+  </div>
+
+  <p class="offline-note" id="offlineNote">오프라인 상태입니다. 저장된 내용으로 계속 볼 수 있습니다.</p>
+
+  <main>
+    <!-- VIEW 1: HOME -->
+    <section id="view-home">
+      <div class="legend" aria-label="색상 범례">
           <span><i class="dot sl"></i>SL</span>
           <span><i class="dot hl"></i>HL</span>
           <span><i class="dot exam"></i>최종 시험</span>
@@ -1531,16 +1556,7 @@
           <span><i class="dot ia"></i>내부평가(IA)</span>
           <span><i class="dot cas"></i>CAS</span>
           <span><i class="dot en"></i>영어로 배우는 과목</span>
-        </div>
       </div>
-    </div>
-  </header>
-
-  <p class="offline-note" id="offlineNote">오프라인 상태입니다. 저장된 내용으로 계속 볼 수 있습니다.</p>
-
-  <main>
-    <!-- VIEW 1: HOME -->
-    <section id="view-home">
       <div class="stats" id="stats"></div>
 
       <div class="filter-bar">
@@ -4115,6 +4131,7 @@ function renderVoices() {
 ========================================================================== */
 function switchMainView(viewName, route) {
   mainView = viewName;
+  document.body.dataset.view = viewName;
   document.querySelectorAll('[data-main-view]').forEach((btn) =>
     btn.setAttribute('aria-current', String(btn.getAttribute('data-main-view') === viewName)));
   ['home', 'detail', 'score', 'voices', 'combo', 'difficulty', 'glossary', 'tips', 'resources'].forEach((v) => {
