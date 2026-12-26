@@ -1,9 +1,16 @@
 /* IB DP 통합 가이드북 — 오프라인 지원 서비스 워커 */
-const CACHE = 'ib-dp-guide-v18';
+const CACHE = 'ib-dp-guide-v19';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './assets/v2.css',
+  './assets/bank.js',
+  './data/exam-1.js',
+  './data/exam-2.js',
+  './data/rq.js',
+  './vendor/katex/katex.css',
+  './vendor/katex/katex.min.js',
   './icon-192-v2.png',
   './icon-512-v2.png',
   './icon-maskable-512-v2.png',
@@ -33,6 +40,21 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // 화면 코드와 문항 데이터는 항상 새 것을 먼저 받고, 오프라인일 때만 저장본을 씁니다.
+  // (새 index.html과 옛 스크립트가 섞이는 것을 막습니다)
+  if (/\.(js|css)$/.test(url.pathname) && !url.pathname.includes('/vendor/')) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req))
+    );
+    return;
+  }
 
   if (req.mode === 'navigate') {
     e.respondWith(

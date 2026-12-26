@@ -4,10 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>IB DP 통합 가이드북 · 평가 구조 &amp; 선배·선생님 인터뷰</title>
-<meta name="description" content="IB DP 과목별 SL·HL 평가 구조, 과목 조합 시뮬레이터, 45점 이수 기준, 체감 난이도, 선배·선생님 인터뷰, IB 용어집" />
+<meta name="description" content="IB DP 과목별 SL·HL 평가 구조, Paper 1·2·3 예시 문제, IA·EE 탐구 질문, 과목 조합 시뮬레이터, 45점 이수 기준, 체감 난이도, 선배·선생님 인터뷰, IB 용어집" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f2ec" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13161c" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f6f9" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11151d" />
 <link rel="icon" href="./favicon-32-v2.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="./apple-touch-icon-v2.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -358,15 +358,6 @@
   }
   .seg button:hover { color: var(--ink); }
   .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-  .seg button[data-view="SL"][aria-pressed="true"] { background: var(--sl); color: #fff; }
-  .seg button[data-view="HL"][aria-pressed="true"] { background: var(--hl); color: #fff; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .seg button[data-view="SL"][aria-pressed="true"],
-    :root:not([data-theme="light"]) .seg button[data-view="HL"][aria-pressed="true"] { color: #13161c; }
-  }
-  :root[data-theme="dark"] .seg button[data-view="SL"][aria-pressed="true"],
-  :root[data-theme="dark"] .seg button[data-view="HL"][aria-pressed="true"] { color: #13161c; }
-
   /* Section Headers */
   .sec-head {
     display: flex;
@@ -1478,8 +1469,8 @@
   .an-slim a { color: #c5221f; font-weight: 700; }
   [data-theme="dark"] .an-slim a { color: #ff8a80; }
   /* 빨간 공지는 대문에서만, 다른 화면에는 한 줄 */
-  body[data-view]:not([data-view="home"]) .accuracy-note { display: none; }
-  body[data-view]:not([data-view="home"]) .an-slim { display: block; }
+  body[data-screen]:not([data-screen="home"]) .accuracy-note { display: none; }
+  body[data-screen]:not([data-screen="home"]) .an-slim { display: block; }
   [data-theme="dark"] footer .footer-report a { color: #ff8a80; }
   [data-theme="dark"] .accuracy-note { background: #3a1414; border-color: #ff6b5e; color: #ffd9d5; }
   [data-theme="dark"] .accuracy-note .an-title, [data-theme="dark"] .accuracy-note b { color: #ff8a80; }
@@ -1498,6 +1489,7 @@
   .theme-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
   @media (max-width: 580px) { .theme-seg { width: 100%; justify-content: center; } }
 </style>
+<link rel="stylesheet" href="./assets/v2.css" />
 </head>
 <body>
 <div class="wrap">
@@ -1506,23 +1498,16 @@
     <div class="header-inner">
       <div class="header-top">
         <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="홈으로 이동">
-          <h1 class="site-title">IB DP 통합 가이드북</h1>
-          <p class="site-sub">과목별 SL·HL 평가 구조, 45점 구성과 이수 기준, 그리고 IB 4기 선배·담당 선생님·3기 졸업생의 실제 인터뷰</p>
-          <p class="credit">제작 · 조영제 (포산고 IB DP)</p>
+          <span class="site-title">IB DP 통합 가이드북</span>
         </button>
         <div class="header-controls">
-          <input type="search" class="search-input" id="globalSearch" placeholder="과목·단원·인터뷰 검색..." aria-label="검색" />
-          <button type="button" class="install-btn" id="installBtn">⤓ 앱 설치</button>
+          <button type="button" class="install-btn" id="installBtn">앱 설치</button>
           <div class="seg theme-seg" role="group" aria-label="화면 테마 선택">
             <button type="button" data-theme-set="system" aria-pressed="true" title="기기 설정을 따릅니다">시스템</button>
-            <button type="button" data-theme-set="light" aria-pressed="false" title="항상 밝은 화면">☀ 라이트</button>
-            <button type="button" data-theme-set="dark" aria-pressed="false" title="항상 어두운 화면">☾ 다크</button>
+            <button type="button" data-theme-set="light" aria-pressed="false" title="항상 밝은 화면">라이트</button>
+            <button type="button" data-theme-set="dark" aria-pressed="false" title="항상 어두운 화면">다크</button>
           </div>
         </div>
-      </div>
-      <div class="accuracy-note" role="note" aria-label="정확성 안내">
-        <p class="an-title"><span class="an-icon" aria-hidden="true">!</span>학교 공식 자료가 아니며, 지금 기준과 다를 수 있습니다</p>
-        <p>중요한 결정은 반드시 담당 선생님께 확인하세요. <a class="an-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">틀린 내용 제보 →</a></p>
       </div>
       <p class="an-slim">비공식 자료 · 오류가 있을 수 있습니다 · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">제보</a></p>
     </div>
@@ -1531,13 +1516,15 @@
   <div class="nav-sticky">
     <div class="primary-nav">
         <nav class="nav-pills" aria-label="주요 화면 전환">
-          <button type="button" class="nav-pill" data-main-view="home" aria-current="true">평가 구조</button>
-          <button type="button" class="nav-pill" data-main-view="combo" aria-current="false">과목 조합</button>
-          <button type="button" class="nav-pill" data-main-view="difficulty" aria-current="false">체감 난이도</button>
-          <button type="button" class="nav-pill" data-main-view="score" aria-current="false">45점 · 이수 기준</button>
+          <button type="button" class="nav-pill" data-main-view="home" aria-current="true">과목</button>
+          <button type="button" class="nav-pill" data-main-view="exam" aria-current="false">예시 문제</button>
+          <button type="button" class="nav-pill" data-main-view="rq" aria-current="false">탐구 질문</button>
           <button type="button" class="nav-pill" data-main-view="voices" aria-current="false">인터뷰</button>
-          <button type="button" class="nav-pill" data-main-view="tips" aria-current="false">공부 · 진로 조언</button>
-          <button type="button" class="nav-pill" data-main-view="resources" aria-current="false">IA·EE 주제와 자료</button>
+          <button type="button" class="nav-pill" data-main-view="combo" aria-current="false">과목 조합</button>
+          <button type="button" class="nav-pill" data-main-view="score" aria-current="false">45점 기준</button>
+          <button type="button" class="nav-pill" data-main-view="difficulty" aria-current="false">체감 난이도</button>
+          <button type="button" class="nav-pill" data-main-view="tips" aria-current="false">공부·진로 조언</button>
+          <button type="button" class="nav-pill" data-main-view="resources" aria-current="false">주제와 자료</button>
           <button type="button" class="nav-pill" data-main-view="glossary" aria-current="false">용어집</button>
         </nav>
     </div>
@@ -1548,67 +1535,38 @@
   <main>
     <!-- VIEW 1: HOME -->
     <section id="view-home">
-      <div class="legend" aria-label="색상 범례">
-          <span><i class="dot sl"></i>SL</span>
-          <span><i class="dot hl"></i>HL</span>
+      <div class="accuracy-note" role="note" aria-label="정확성 안내">
+        <p class="an-title"><span class="an-icon" aria-hidden="true">!</span>학교 공식 자료가 아니며, 지금 기준과 다를 수 있습니다</p>
+        <p>중요한 결정은 반드시 담당 선생님께 확인하세요. <a class="an-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">틀린 내용 제보</a></p>
+      </div>
+      <input type="search" class="big-search" id="globalSearch" placeholder="과목, 문제, 용어, 인터뷰 검색" aria-label="전체 검색" autocomplete="off" />
+      <div class="sres" id="searchResults" aria-live="polite" hidden></div>
+      <div id="homeMain">
+        <p class="lead" id="homeLead"></p>
+        <p class="byline">제작 · 조영제 (포산고 IB DP)</p>
+        <div class="jump2">
+          <button type="button" data-main-view="exam"><b>예시 문제</b><span id="jumpExam"></span></button>
+          <button type="button" data-main-view="rq"><b>탐구 질문</b><span id="jumpRq"></span></button>
+        </div>
+        <div class="sec-head"><h2>과목</h2></div>
+        <div class="legend home-legend" aria-label="막대 색 안내">
           <span><i class="dot exam"></i>최종 시험</span>
           <span><i class="dot ext"></i>외부 과제</span>
           <span><i class="dot ia"></i>내부평가(IA)</span>
-          <span><i class="dot cas"></i>CAS</span>
-          <span><i class="dot en"></i>영어로 배우는 과목</span>
-      </div>
-      <div class="stats" id="stats"></div>
-
-      <div class="filter-bar">
-        <span class="filter-label">표시 방식</span>
-        <div class="seg" role="group" aria-label="표시 필터">
-          <button type="button" data-view="ALL" aria-pressed="true">전체 보기</button>
-          <button type="button" data-view="SL" aria-pressed="false">SL만</button>
-          <button type="button" data-view="HL" aria-pressed="false">HL만</button>
-          <button type="button" data-view="CORE" aria-pressed="false">Core만</button>
         </div>
-      </div>
+        <div class="subj-grid" id="subjGrid"></div>
+        <div class="sec-head"><h2>Core 필수 영역</h2></div>
+        <div class="subj-grid" id="coreGrid"></div>
 
-      <p class="nohit" id="noHit" hidden>검색 결과가 없습니다. 다른 키워드로 찾아보세요.</p>
-
-      <div id="sl-wrap">
-        <div class="sec-head">
-          <div class="sec-title-wrap">
-            <h2>SL (Standard Level · 표준과정)</h2>
-            <span class="lvl-pill sl">SL 개설 과목</span>
-          </div>
-          <span class="sec-desc">카드를 누르면 평가 구조 · EA 예시 · 실제 인터뷰 · IA 아이디어가 열립니다.</span>
-        </div>
-        <div class="grid" id="grid-sl"></div>
-      </div>
-
-      <div id="hl-wrap">
-        <div class="sec-head">
-          <div class="sec-title-wrap">
-            <h2>HL (Higher Level · 심화과정)</h2>
-            <span class="lvl-pill hl">HL 개설 과목</span>
-          </div>
-          <span class="sec-desc">추가 시험지(Paper 3)와 HL 심화 범위, HL 전용 과제를 확인하세요.</span>
-        </div>
-        <div class="grid" id="grid-hl"></div>
-      </div>
-
-      <div id="core-wrap">
-        <div class="sec-head">
-          <div class="sec-title-wrap">
-            <h2>Core 필수 영역 (The DP core: TOK · EE · CAS)</h2>
-            <span class="lvl-pill core">SL/HL 공통 필수</span>
-          </div>
-          <span class="sec-desc">TOK × EE 최대 3점 보너스와 CAS 7대 학습 성과</span>
-        </div>
-        <div class="grid" id="core-grid"></div>
-      </div>
-
+      <div class="sec-head"><h2>한눈에 비교</h2></div>
+      <details class="fold"><summary>전 과목 SL과 HL의 차이</summary>
       <section class="panel" aria-labelledby="cmp-title">
         <h2 id="cmp-title">전 과목 SL vs HL 핵심 차이</h2>
         <p class="panel-sub">같은 과목이라도 SL과 HL은 시험지 수, 순수 시험 시간, 내부평가 비중, 추가 과제 유무가 다릅니다. 버튼을 누르면 상세 화면으로 이동합니다.</p>
         <div class="scroll-x"><table class="matrix" id="all-cmp-table"></table></div>
       </section>
+      </details>
+      <details class="fold"><summary>과목별 최종 시험 시간</summary>
 
       <section class="panel" aria-labelledby="chart-title">
         <div class="sec-head" style="margin-top:0">
@@ -1622,14 +1580,30 @@
         <div id="timechart"></div>
         <p class="fine">막대 한 칸이 시험지(세션) 하나입니다. 영어연극 SL은 지필 시험이 없는 100% 과제형 교과이므로 그래프에서 제외됩니다.</p>
       </section>
+      </details>
+      </div>
+    </section>
+
+    <!-- 예시 문제 -->
+    <section id="view-exam" hidden>
+      <h1 class="view-h">예시 문제</h1>
+      <p class="view-p">칸을 누르면 그 시험지의 문항이 열립니다. 문항은 모두 이 가이드북에서 새로 만들었고, 실제 시험지는 IB 공식 공개본 링크에서 볼 수 있습니다.</p>
+      <div id="examBody"></div>
+    </section>
+
+    <!-- 탐구 질문 -->
+    <section id="view-rq" hidden>
+      <h1 class="view-h">탐구 질문</h1>
+      <p class="view-p">IA와 EE에서 실제로 쓰인 질문과, 약한 질문을 좋은 질문으로 고치는 과정을 과목별로 모았습니다.</p>
+      <div id="rqBody"></div>
     </section>
 
     <!-- VIEW 2: DETAIL -->
     <section id="view-detail" hidden>
       <div class="detail-topbar">
-        <button class="back-btn" id="backHomeBtn" type="button">← 전체 목록으로</button>
+        <button class="back-btn" id="backHomeBtn" type="button">과목 목록</button>
+        <select class="subj-select" id="subjSelect" aria-label="다른 과목으로 이동"></select>
       </div>
-      <nav class="tabs-bar" id="detailTabsBar" aria-label="과목 빠른 전환"></nav>
       <div id="detail-body"></div>
     </section>
 
@@ -1807,11 +1781,34 @@
     </section>
   </main>
 
+  <nav class="tabbar" aria-label="하단 메뉴">
+    <button type="button" data-main-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>과목</button>
+    <button type="button" data-main-view="exam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg>예시 문제</button>
+    <button type="button" data-main-view="rq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M9.2 9.2a1.9 1.9 0 1 1 2.6 1.9c-.6.2-.8.6-.8 1.1M11 14.2v.1"/></svg>탐구 질문</button>
+    <button type="button" data-main-view="voices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>인터뷰</button>
+    <button type="button" id="moreBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>더보기</button>
+  </nav>
+  <dialog class="sheet-menu" id="moreSheet" aria-labelledby="moreTitle">
+    <div class="sm-head"><h2 id="moreTitle">더보기</h2><button type="button" class="back-btn" id="moreClose">닫기</button></div>
+    <button type="button" class="sm-item" data-main-view="combo"><b>과목 조합</b><span>내 과목 선택이 규칙에 맞는지 확인</span></button>
+    <button type="button" class="sm-item" data-main-view="score"><b>45점 · 이수 기준</b><span>총점 계산과 과락 조건</span></button>
+    <button type="button" class="sm-item" data-main-view="difficulty"><b>체감 난이도</b><span>선배와 선생님이 말한 과목별 난이도</span></button>
+    <button type="button" class="sm-item" data-main-view="tips"><b>공부 · 진로 조언</b><span>시간 관리, 공부법, 대입</span></button>
+    <button type="button" class="sm-item" data-main-view="resources"><b>IA·EE 주제와 자료</b><span>주제 정하는 법과 참고 사이트</span></button>
+    <button type="button" class="sm-item" data-main-view="glossary"><b>용어집</b><span>IB 용어와 시험 지시어</span></button>
+    <p class="sm-label">화면 밝기</p>
+    <div class="seg theme-seg" role="group" aria-label="화면 테마 선택">
+      <button type="button" data-theme-set="system" aria-pressed="true">시스템</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">라이트</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">다크</button>
+    </div>
+  </dialog>
+
   <footer>
     <h2>기준과 출처</h2>
     <p><strong>제작 · 조영제</strong> — 포산고등학교 IB DP 재학생. 인터뷰 진행과 자료 정리, 화면 구성을 직접 했습니다.</p>
     <p class="footer-report">틀린 내용이나 어색한 표현은 <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCoX_Bmi9-wqRjMf4kbO6ROp3T_tHnEWcBwoqGVkSxSaE0Fg/viewform" target="_blank" rel="noopener">오류 제보 폼</a>으로 알려주세요. 이름과 이메일은 받지 않습니다.</p>
-    <p>과목별 평가 구조는 2026~2027년 IB DP 시험 세션 기준(과학 2025 개정, 경제 2022 개정, 언어 B 2020 평가 모델, EE 2027 개정 30점 및 현행 34점 기준)으로 정리했습니다. 선배·선생님·졸업생 인터뷰는 학예부 기자활동으로 직접 진행한 인터뷰 기록이며, 개인정보 보호를 위해 이름은 성만 표기했습니다. EA 예시 문항은 저작권 보호를 위해 IB 공식 Command Term과 채점 기준 구조를 본떠 새로 구성한 변형 문항입니다.</p>
+    <p>과목별 평가 구조는 2026~2027년 IB DP 시험 세션 기준(과학 2025 개정, 경제 2022 개정, 언어 B 2020 평가 모델, EE 2027 개정 30점 및 현행 34점 기준)으로 정리했습니다. 선배·선생님·졸업생 인터뷰는 학예부 기자활동으로 직접 진행한 인터뷰 기록이며, 개인정보 보호를 위해 이름은 성만 표기했습니다. 예시 문제는 IB의 지시어와 배점 구조를 참고하여 새로 만든 문항이며, IB 기출문제를 옮기지 않았습니다. 실제 시험지와 채점 기준은 IB가 공개한 2025년 자료로 연결합니다. 탐구 질문의 실제 사례는 IB 공개 표본과 Clastify의 과제 주제를 우리말로 옮긴 것입니다.</p>
     <ul>
       <li>IB DP Assessment Principles &amp; Practices / DP 이수 기준</li>
       <li>IB Economics Subject Brief (SL/HL Paper 1·2·3 &amp; 논평 3편 IA)</li>
@@ -1820,13 +1817,16 @@
       <li>IB Mathematics: Analysis and Approaches Guide (SL/HL Paper 1·2·3 &amp; Exploration)</li>
       <li>IB Sciences (Biology · Chemistry · Physics) 2025 Guide</li>
       <li>IB History Guide (SL/HL Paper 1·2·3 &amp; Historical Investigation)</li>
-      <li>IB Theatre Guide (SL Collaborative Project, Research Presentation, Production Proposal)</li>
+      <li>IB Theatre Guide, first assessment 2024 (Collaborative Project, Research Presentation, Production Proposal)</li>
       <li>IB Theory of Knowledge Guide / Extended Essay Guide / CAS Guide</li>
     </ul>
     <p style="margin-top:14px">세부 배점이 자료마다 다르게 표기되는 항목(물리 Paper 1B 배점, 역사 SL 비중, 생명·화학 HL 총점 등)이 일부 있습니다. 시험 대비에 쓰기 전 담당 선생님께 확인하시기를 권합니다.</p>
   </footer>
 </div>
 
+<script src="./data/exam-1.js"></script>
+<script src="./data/exam-2.js"></script>
+<script src="./data/rq.js"></script>
 <script>
 const SUBJECTS = [
   {
@@ -1861,24 +1861,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1 · 한국어 비문학 텍스트 분석 (HL)',
-        commandTerm: 'Analyze (형식적·언어적 기법이 의미를 만드는 방식 분석)',
-        marks: 20,
-        question: '[한국어 비문학 지문 예시 · 공익 포스터 및 칼럼 발췌]\n한 환경 단체의 공익 캠페인 포스터에는 모래시계 위쪽에는 울창한 숲이, 아래쪽에는 메마른 사막이 그려져 있으며 하단에 "시간은 흐르고, 숲은 사라집니다. 당신의 침묵이 모래시계를 뒤집습니다."라는 문구가 적혀 있다.\n\n안내 질문(Guiding Question): 이 텍스트의 시각적·언어적 선택이 어떻게 독자에게 긴박감과 도덕적 책임을 일깨우는지 분석하시오 (Analyze).',
-        answer: '1. 서론 (텍스트 유형 · 목적 · 핵심 논지)\n• 이 공익 캠페인 포스터는 시각적 은유와 단정적 어조를 결합하여 환경 파괴의 비가역성을 경고하고 독자의 행동 변화를 촉구한다.\n\n2. 본론 1 · 시각적 기법 분석 (모래시계의 공간적 대비)\n• 상단(생명력 있는 녹색 숲)과 하단(황폐한 사막)의 색채 및 질감 대비는 시간의 경과에 따른 생태계 붕괴를 직관적으로 시각화한다.\n• 모래시계라는 오브제는 돌이킬 수 없는 제한 시간(긴박감)을 상징한다.\n\n3. 본론 2 · 언어적 기법 분석 (인칭 대명사와 은유)\n• "당신의 침묵"이라는 2인칭 호명은 독자를 방관자에서 직접적인 행위 주체로 소환하여 도덕적 책임감을 부여한다.\n• "모래시계를 뒤집습니다"라는 서술어는 무관심이 곧 파괴의 가속화임을 은유적으로 드러낸다.\n\n4. 결론\n• 시각적 대비와 간결한 문학적 카피의 상호작용을 통해 독자에게 즉각적인 성찰을 유도한다.',
-        tip: '내용 요약("이 포스터는 숲이 사라진다는 내용이다")에 그치면 낮은 점수를 받습니다. 반드시 "작가의 기법(색채 대비, 2인칭 호명 등) → 독자에게 미치는 효과" 구조로 한국어 비평 용어를 정확히 사용해 서술하세요.'
-      },
-      {
-        levelTag: 'Paper 2 · 한국·세계 문학 비교 에세이 (HL)',
-        commandTerm: 'Compare and contrast (두 문학 작품 비교·대조)',
-        marks: 30,
-        question: '수업에서 학습한 두 문학 작품을 바탕으로, 권력 구조나 사회적 억압에 맞서는 개인의 내면적 갈등이 각 작품의 형식적 기법을 통해 어떻게 형상화되는지 비교·대조하시오 (Compare and contrast).',
-        answer: '1. 서론 (비교 축 설정 및 논지 제시)\n• 두 작품 모두 억압적 사회 구조 속 개인의 균열을 다루지만, 작품 A는 1인칭 독백과 파편화된 시점을 통해 내면의 불안을 드러내는 반면, 작품 B는 상징적 공간 배치와 극적 대화를 통해 외부 권력과의 충돌을 외화한다.\n\n2. 본론 (작품별 교차 비교 · Point-by-Point 구성)\n• [비교 축 1: 시점과 서술 목소리] 두 작가의 서술 전략 차이 분석.\n• [비교 축 2: 상징과 공간의 활용] 억압적 환경을 드러내는 핵심 모티프 대조.\n• [비교 축 3: 결말의 열린 구조 vs 비극적 해소] 독자에게 남기는 주제적 여운 비교.\n\n3. 결론\n• 상이한 장르적·형식적 선택에도 불구하고 두 작품은 인간 존엄성을 지키려는 주체적 성찰의 중요성을 역설한다.',
-        tip: '작품 A를 절반 동안 쭉 쓰고 그다음 작품 B를 쓰는 블록식 구성보다, 핵심 비교 기준(시점, 공간, 상징 등)을 중심으로 두 작품을 교차 분석해야 Criterion B(분석과 비교) 점수가 높게 나옵니다.'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 한국어 A: 언어와 문학 HL 선배 사례', title: '이제석의 공익 광고 × 그래픽 노블 『페르세폴리스』', desc: '시각적 매체의 형식적 수행성과 억압적 권력 비판이라는 세계적 이슈(Global Issue)를 중심으로, 한국 공익 광고의 시각적 역설과 그래픽 노블의 흑백 명암 대비 기법을 10분간 심층 비교 분석했습니다.' },
@@ -1945,24 +1927,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1 (비계산기) · SL / HL 공통 · 삼각함수와 방정식',
-        commandTerm: 'Show that / Hence, solve (보이고, 이를 이용하여 푸시오)',
-        marks: 6,
-        question: '(a) 삼각함수의 덧셈정리를 이용하여 sin(2x) = 2 sin x cos x 임을 보이시오 (Show that). [2점]\n\n(b) 위 결과를 이용하여 구간 0 ≤ x ≤ π 에서 방정식 sin(2x) - cos x = 0 의 모든 해를 구하시오 (Hence, solve). [4점]',
-        answer: '• (a) 모범 풀이 [2점]\n삼각함수의 덧셈정리 sin(A + B) = sin A cos B + cos A sin B 에서 A = x, B = x 를 대입하면,\nsin(x + x) = sin x cos x + cos x sin x\n∴ sin(2x) = 2 sin x cos x\n\n• (b) 모범 풀이 [4점]\n(a)에서 보인 항등식을 방정식에 대입하면,\n2 sin x cos x - cos x = 0\n공통인수 cos x 로 묶으면,\ncos x (2 sin x - 1) = 0\n따라서 cos x = 0 또는 sin x = 1/2 이다.\n주어진 범위 0 ≤ x ≤ π 에서 각각의 해를 구하면,\n1) cos x = 0  ⇒  x = π/2\n2) sin x = 1/2  ⇒  x = π/6, 5π/6\n∴ x = π/6, π/2, 5π/6',
-        tip: '(a) Show that 문항은 결론이 이미 주어져 있으므로 중간 대입 과정을 생략하면 0점 처리됩니다. (b)에서는 양변을 cos x 로 함부로 나누면 해 x = π/2 가 소거되어 크게 감점되므로 반드시 인수분해로 풀어야 합니다!'
-      },
-      {
-        levelTag: 'Paper 1 (비계산기) · HL 심화 · 수학적 귀납법',
-        commandTerm: 'Prove by mathematical induction (수학적 귀납법으로 증명하시오)',
-        marks: 5,
-        question: '모든 양의 정수 n 에 대하여 7ⁿ - 1 이 6의 배수임을 수학적 귀납법으로 증명하시오 (Prove by mathematical induction). [5점]',
-        answer: '• 1단계 · 초기값 확인 (n = 1) [1점]\nn = 1 일 때, 7¹ - 1 = 6 이며 6은 6의 배수이므로 주어진 명제는 n = 1 일 때 성립한다.\n\n• 2단계 · 귀납적 가정 (n = k) [1점]\n임의의 양의 정수 k 에 대하여 명제가 성립한다고 가정하자. 즉, 어떤 양의 정수 m 에 대하여\n7ᵏ - 1 = 6m  ⇔  7ᵏ = 6m + 1 이 성립한다고 가정한다.\n\n• 3단계 · 귀납적 단계 (n = k + 1) [2점]\nn = k + 1 일 때 식을 변형하면,\n7ᵏ⁺¹ - 1 = 7 · 7ᵏ - 1\n귀납적 가정(7ᵏ = 6m + 1)을 대입하면,\n7(6m + 1) - 1 = 42m + 7 - 1 = 42m + 6 = 6(7m + 1)\n이때 m 이 양의 정수이므로 7m + 1 도 양의 정수이다. 따라서 7ᵏ⁺¹ - 1 은 6의 배수이다.\n\n• 4단계 · 최종 결론 서술 [1점]\nn = 1 일 때 성립하고, n = k 일 때 성립하면 n = k + 1 일 때도 성립하므로, 수학적 귀납법에 의해 모든 양의 정수 n 에 대하여 7ⁿ - 1 은 6의 배수이다.',
-        tip: 'IB 채점 기준은 마지막 4단계 결론 문장이 빠져 있으면 앞의 수식 전개가 완벽히 맞아도 마지막 1점을 무조건 깎습니다. 템플릿처럼 통째로 외워서 꼭 적어주세요!'
-      }
-    ],
     mathCuriosity28: [
       { q: 'Q1. 왜 eˣ 를 미분하면 자기 자신(eˣ)이 될까?', a: '자연상수 e 자체가 "밑이 a인 지수함수 aˣ 의 x = 0 에서의 접선 기울기가 정확히 1이 되도록 정의된 수"이기 때문입니다. 도함수 정의에 따라 lim(h→0) (eʰ - 1)/h = 1 이므로 eˣ · 1 = eˣ 가 유도됩니다.' },
       { q: 'Q2. 왜 ln x 를 미분하면 1/x 일까?', a: '역함수 미분법으로 바로 증명됩니다. y = ln x ⇔ eʸ = x 의 양변을 x 로 미분하면 eʸ (dy/dx) = 1 이므로 dy/dx = 1 / eʸ = 1/x 가 됩니다.' },
@@ -2056,24 +2020,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1B · 실험 자료 및 통계 해석 (SL/HL)',
-        commandTerm: 'Deduce / Evaluate (자료에서 추론 및 실험 설계 평가)',
-        marks: 4,
-        question: '한 학생이 온도(10°C, 20°C, 30°C, 40°C, 50°C)에 따른 카탈라아제(Catalase) 효소의 산소 생성 속도를 측정한 결과, 30°C에서 반응 속도가 최대였고 50°C에서는 거의 0에 가까웠다.\n\n(a) 50°C에서 반응 속도가 급감한 이유를 효소 구조와 관련지어 설명하시오 (Explain). [2점]\n(b) 이 실험에서 신뢰도를 높이기 위해 통제해야 할 핵심 변인(Controlled Variables) 2가지를 제시하시오 (State). [2점]',
-        answer: '• (a) 모범 답안 [2점]\n고온(50°C)에서 열에너지로 인해 효소 단백질의 3차 구조(수소결합 등)가 파괴되어 변성(denaturation)이 일어나고, 활성 부위(active site)의 입체 구조가 변형되어 기질(과산화수소)과 결합하지 못하기 때문이다.\n\n• (b) 모범 답안 [2점]\n1) 용액의 pH (완충 용액 사용으로 일정하게 유지)\n2) 기질(H₂O₂)의 초기 농도 및 부피 (또는 효소 용액의 농도·부피)',
-        tip: '생명과학 서술형에서는 "효소가 죽는다"라는 표현을 절대 쓰면 안 됩니다! 효소는 생물이 아니므로 반드시 "변성(denaturation)" 및 "활성 부위(active site) 구조 변화"라는 정확한 생물학 용어를 사용해야 점수를 받습니다.'
-      },
-      {
-        levelTag: 'Paper 2 Section B · 논술형 문항 (HL)',
-        commandTerm: 'Outline / Compare (과정 요약 및 비교)',
-        marks: 6,
-        question: '유산소 세포 호흡(Aerobic respiration)과 무산소 세포 호흡(Anaerobic respiration)의 공통점과 차이점을 ATP 생성량, 최종 전자 수용체, 발생 장소를 중심으로 비교하시오 (Compare and contrast).',
-        answer: '1. 공통점 [2점]\n• 두 과정 모두 세포질(cytoplasm)에서 해당과정(Glycolysis)을 통해 포도당을 피루브산(pyruvate)으로 분해하며 기질 수준 인산화로 소량의 ATP(순 2 ATP)를 생성한다.\n\n2. 차이점 [4점]\n• 산소 유무 및 최종 전자 수용체: 유산소 호흡은 산소(O₂)를 최종 전자 수용체로 사용하지만, 무산소 호흡은 산소 없이 피루브산 또는 그 유도체가 전자를 받는다.\n• 발생 장소: 유산소 호흡은 해당과정 이후 미토콘드리아(기질 및 내막)에서 진행되나, 무산소 호흡은 세포질에서만 완료된다.\n• 최종 산물 및 ATP 효율: 유산소 호흡은 CO₂와 H₂O를 생성하며 포도당 1분자당 약 30~32 ATP를 생산하는 반면, 무산소 호흡은 젖산(동물) 또는 에탄올+CO₂(효모)를 생성하며 2 ATP만 생산한다.',
-        tip: 'Compare and contrast 문항에서는 차이점만 쓰면 감점됩니다. 반드시 공통점(Both...)과 차이점(Whereas...)을 모두 포함해 표나 항목별로 대비시켜 서술하세요.'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 생명과학 SL 선배 사례', title: '락타아제 효소 활성 제어와 갈변 방지 탐구', desc: '평소 유당불내증이라는 개인적 경험과 농작물 갈변 방지에 대한 호기심을 연결해, 온도와 pH 조건에 따른 락타아제 효소 반응 및 갈변 억제 효과를 정량적으로 측정했습니다.' },
@@ -2136,24 +2082,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1B · 실험 오차 및 불확도 분석 (SL/HL)',
-        commandTerm: 'Calculate / Suggest (백분율 오차 계산 및 개선안 제시)',
-        marks: 4,
-        question: '한 학생이 열량계 실험을 통해 에탄올의 연소 엔탈피(ΔHc)를 측정한 결과 -890 kJ mol⁻¹ 을 얻었다. IB Data Booklet에 제시된 이론값은 -1367 kJ mol⁻¹ 이다.\n\n(a) 이 실험의 백분율 오차(Percentage error)를 구하시오 (Calculate). [2점]\n(b) 측정값이 이론값보다 작게 나온(발열량이 적게 측정된) 주된 실험적 원인과 개선 방법을 서술하시오 (Suggest). [2점]',
-        answer: '• (a) 모범 풀이 [2점]\n백분율 오차 = (|이론값 - 실험값| / |이론값|) × 100\n= (|-1367 - (-890)| / 1367) × 100 = (477 / 1367) × 100 ≈ 34.9%\n\n• (b) 모범 답안 [2점]\n• 원인: 알코올 램프에서 발생한 열에너지의 상당 부분이 물이 아닌 주변 공기(대기)와 비커로 손실되었고, 불완전 연소(그을음 발생)가 일어났기 때문이다.\n• 개선안: 열 손실을 막기 위해 바람막이(드래프트 실드)와 뚜껑이 있는 단열 구리 열량계를 사용한다.',
-        tip: '화학 Paper 1B와 IA에서는 단순한 "사람의 실수(Human error)"는 절대 오차 원인으로 인정하지 않습니다. 반드시 "주변으로의 열 손실", "불완전 연소" 같은 계통 오차(Systematic error)를 제시해야 합니다.'
-      },
-      {
-        levelTag: 'Paper 2 · 화학 평형과 열역학 (HL)',
-        commandTerm: 'Deduce / Explain (평형 이동 및 깁스 자유에너지 추론)',
-        marks: 4,
-        question: '하버-보슈 공정 N₂(g) + 3H₂(g) ⇌ 2NH₃(g) (ΔH = -92 kJ mol⁻¹) 에서 온도를 높일 때 평형 상수(Kc)와 암모니아 수율에 미치는 영향을 설명하시오 (Explain).',
-        answer: '• 모범 답안 [4점]\n1) 정반응이 발열 반응(ΔH < 0)이므로, 온도를 높이면 르샤틀리에 원리(Le Chatelier\'s principle)에 따라 열을 흡수하는 방향인 역반응(흡열 방향)이 우세해진다. [2점]\n2) 그 결과 평형이 왼쪽(반응물 쪽)으로 이동하여 암모니아(NH₃) 수율이 감소하며, 온도에만 의존하는 평형 상수 Kc 의 값도 감소한다. [2점]',
-        tip: '압력이나 농도 변화는 평형 위치만 이동시키고 Kc 값은 바꾸지 않지만, 온도 변화는 Kc 값 자체를 변화시킨다는 점을 반드시 명시하세요!'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 화학 HL 선배 사례', title: '발포 비타민의 자외선 광분해 속도와 pH 변화 탐구', desc: '창가에 방치해 변질된 발포 비타민에서 호기심을 얻어, 자외선 노출 시간과 조건에 따른 비타민 분해 및 수용액의 pH 변화를 정밀하게 정량 측정했습니다.' },
@@ -2216,24 +2144,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1B · 그래프 선형화 및 불확도 (SL/HL)',
-        commandTerm: 'Determine / State (기울기 의미 및 불확도 산출)',
-        marks: 4,
-        question: '단진자의 주기 T 와 줄의 길이 L 사이의 관계식 T = 2π √(L / g) 를 검증하기 위해 가로축에 L, 세로축에 T² 을 놓고 원점을 지나는 직선 그래프를 그렸다.\n\n(a) 이 그래프의 기울기(Gradient)를 중력가속도 g 를 포함한 식으로 나타내시오 (State). [1점]\n(b) 최소 기울기(min gradient)가 3.95 s² m⁻¹, 최대 기울기(max gradient)가 4.15 s² m⁻¹ 일 때, 기울기의 절대 불확도(Absolute uncertainty)를 구하시오 (Determine). [2점]\n(c) 이 실험에서 공기 저항이 주기 측정에 미치는 계통 오차의 방향을 서술하시오. [1점]',
-        answer: '• (a) 모범 답안 [1점]\nT² = (4π² / g) L 이므로 그래프의 기울기는 4π² / g 이다.\n\n• (b) 모범 풀이 [2점]\n절대 불확도 = (최대 기울기 - 최소 기울기) / 2 = (4.15 - 3.95) / 2 = ± 0.10 s² m⁻¹\n\n• (c) 모범 답안 [1점]\n공기 저항에 의한 감쇠 작용으로 진자의 운동이 느려져 주기 T 가 이론값보다 약간 길게 측정된다.',
-        tip: 'IB 물리 Paper 1B와 IA에서는 비선형 곡선을 직선으로 변환하는 선형화(Linearization)와 최대·최소 기울기선(Max/Min best-fit lines)을 이용한 불확도 계산이 단골 출제됩니다.'
-      },
-      {
-        levelTag: 'Paper 2 · 역학 및 에너지 보존 (SL/HL)',
-        commandTerm: 'Show that / Calculate (유도 및 계산)',
-        marks: 4,
-        question: '질량 m 인 물체가 마찰이 없는 높이 h 인 경사면 정상에서 정지 상태로 출발하여 바닥에 도달했다.\n(a) 바닥에서의 속력 v = √(2gh) 임을 에너지 보존 법칙으로 보이시오 (Show that). [2점]\n(b) h = 1.80 m, g = 9.81 m s⁻² 일 때 바닥에서의 속력 v 를 유효숫자에 맞게 구하시오 (Calculate). [2점]',
-        answer: '• (a) 모범 풀이 [2점]\n역학적 에너지 보존에 의해 초기 위치에너지 감소량 = 운동에너지 증가량 이므로,\nmgh = (1/2)mv²\n양변의 m 을 소거하면 v² = 2gh  ⇒  v = √(2gh)\n\n• (b) 모범 풀이 [2점]\nv = √(2 × 9.81 × 1.80) = √35.316 ≈ 5.94 m s⁻¹ (유효숫자 3자리)',
-        tip: 'Show that 문항에서는 반드시 출발 공식(mgh = ½mv²)을 먼저 적은 뒤 중간 정리 과정을 거쳐야 점수를 받습니다.'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 물리학 HL 선배 사례', title: '소금물 농도에 따른 부력 변화 탐구', desc: 'IA는 거창하거나 복잡한 장치보다 재현성과 데이터 안정성이 생명입니다. 익숙한 소금물 농도 변화를 유체 역학(부력) 개념과 연결해 깔끔한 선형 그래프와 정밀한 불확도 분석을 이끌어냈습니다.' },
@@ -2300,24 +2210,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1 · OPCVL 사료 분석 문항 (SL/HL)',
-        commandTerm: 'With reference to its origin, purpose and content, analyze the value and limitations (출처·목적·내용을 근거로 가치와 한계를 분석하시오)',
-        marks: 4,
-        question: '[사료 예시]\n출처(Origin): 1931년 10월, 일본 외무성이 국제연맹(League of Nations)에 제출한 공식 성명서.\n내용(Content): 만주사변은 중국 측의 철도 폭파에 대응한 일본군의 정당한 자위권 행사이며, 만주 지역의 치안 유지를 위한 불가피한 조치였다고 주장함.\n\n질문: 이 사료의 출처(Origin), 목적(Purpose), 내용(Content)을 바탕으로 역사가에게 주는 가치(Value)와 한계(Limitation)를 분석하시오. [4점]',
-        answer: '• 가치 (Value) [2점]\n1) [출처·내용] 사건 직후(1931년 10월) 일본 정부가 국제사회에 제시한 공식적인 대외 입장(자위권 논리)을 직접 보여주는 1차 사료라는 가치가 있다.\n2) 국제연맹의 개입을 의식한 일본 외무성의 외교적 수사(치안 유지 강조)를 확인할 수 있다.\n\n• 한계 (Limitation) [2점]\n1) [목적] 국제연맹의 제재를 피하고 군사 침략을 정당화하려는 정치적·외교적 설득 목적으로 작성되었으므로 사건의 객관적 진실을 축소·왜곡했을 한계가 있다.\n2) 관동군의 독자적 군사 행동 배경이나 중국 측의 시각이 배제된 일방적 관점만 담고 있다.',
-        tip: 'OPCVL 문항에서 "2차 사료라서 신뢰할 수 없다" 같은 뻔한 일반론은 점수를 받지 못합니다. 반드시 주어진 출처(연도·작성자)와 목적을 구체적으로 연결해 가치 2개, 한계 2개를 서술하세요.'
-      },
-      {
-        levelTag: 'Paper 2 / Paper 3 · 역사 에세이 (SL/HL)',
-        commandTerm: 'To what extent (어느 정도까지 ~라고 볼 수 있는가?)',
-        marks: 15,
-        question: '제1차 세계대전의 발발에 있어 "동맹 체제(Alliance System)"가 가장 결정적인 원인이었다고 어느 정도까지 볼 수 있는가? (To what extent)',
-        answer: '1. 서론 (논지 설정 및 반론 예고)\n• 동맹 체제(삼국동맹과 삼국협상)는 국지적 갈등을 유럽 전체의 대전쟁으로 확전시킨 핵심 촉매제였으나, 그 이면의 군국주의(군비 경쟁), 제국주의 갈등, 민족주의가 결합된 복합적 결과로 보아야 한다.\n\n2. 본론 1 · 동맹 체제의 결정적 역할 (주장 지지)\n• 사라예보 사건 이후 오스트리아-헝가리의 세르비아 선전포고가 러시아의 총동원령, 독일의 슐리펜 계획 발동, 영국의 참전으로 연쇄 비화한 과정을 구체적 날짜·인물(빌헬름 2세, 베트만-홀베크 등)로 논증.\n\n3. 본론 2 · 대안적 요인 및 역사가 해석(Historiography) 검토\n• 영·독 해군 건함 경쟁(드레드노트급 전함), 발칸반도의 범슬라브주의 민족 갈등, 프리츠 피셔(Fritz Fischer)의 독일 책임론 등 상반된 역사적 해석을 교차 검토.\n\n4. 결론\n• 동맹 체제는 위기를 자동화된 전쟁 기계로 만든 구조적 장치였으나, 이를 작동시킨 근본 동력은 강대국들의 팽창주의와 군비 경쟁이었다.',
-        tip: '역사 에세이 고득점의 비결은 내 주장과 반대되는 관점(Counter-argument)과 구체적 연도·인물 근거를 3개 이상 정확히 제시하는 것입니다.'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 역사 SL·HL 선배 사례', title: '한국어 1차 사료 접근성을 살린 한국 근현대사 논쟁 탐구', desc: '영문 사료만 찾느라 시간을 허비하는 대신, 국사편찬위원회 등 풍부한 한국어 1차 사료(당시 신문 기사, 공식 기록)를 확보할 수 있는 한국사 주제를 선정해 OPCVL 사료 평가의 깊이를 극대화했습니다.' },
@@ -2350,47 +2242,29 @@ const SUBJECTS = [
       SL: {
         papers: 0,
         parts: [
-          { phase: 'course', type: 'ia', short: 'CP', name: 'Collaborative Project (내부평가)',
-            durLabel: '구성', dur: '10~15분 창작극 + 포트폴리오', durNote: '포트폴리오 최대 10쪽 + 4분 영상', marks: 24, weight: 40,
-            what: ['팀원들과 함께 기존 대본이 아닌 완전히 새로운 창작극(10~15분)을 기획·연출·공연합니다.', '창작 과정과 협업 성찰을 담은 최대 10쪽 분량의 영문 포트폴리오와 공연 영상을 제출합니다.'],
-            criteria: [['A Exploring the starting point', 6], ['B Collaborating', 6], ['C Presenting', 6], ['D Evaluating', 6]],
+          { phase: 'course', type: 'ext', short: 'CP', name: 'Collaborative Project (외부평가)',
+            durLabel: '구성', dur: '7~10분 창작극 + 보고서', durNote: '보고서 최대 10쪽 · 글 4,000단어 이내', marks: 24, weight: 40,
+            what: ['팀원들과 함께 기존 대본이 아닌 완전히 새로운 창작극을 만들어 공연합니다. 제출 영상은 7~10분입니다.', '창작 과정과 자신의 기여를 담은 영문 보고서(최대 10쪽)와 공연 영상, 참고 자료 목록을 제출합니다.'],
+            criteria: [['A Collaborative creative process and performance', 8], ['B Individual contributions to the performance', 8], ['C Effectiveness of individual contributions', 8]],
             tip: '비중이 40%로 가장 큽니다. 팀원 간 역할 분담과 리허설 기록을 사진·일지로 꼼꼼히 남겨야 포트폴리오 작성이 수월합니다.' },
           { phase: 'course', type: 'ext', short: 'RP', name: 'Research Presentation (외부평가)',
             durLabel: '분량', dur: '최대 15분 영상 발표', durNote: '몸짓·관습 실연 포함', marks: 24, weight: 30,
             what: ['IB가 지정한 world theatre traditions(예: 가부키, 경극, 코메디아 델라르테, 탈춤 등) 중 하나를 선택합니다.', '해당 전통의 공연 관습(Performance Convention) 하나를 선정해 문화적 맥락을 조사하고, 직접 몸으로 시연(demonstration)하며 15분간 영어로 발표합니다.'],
-            criteria: [['A Theatre tradition in context', 8], ['B Performance convention', 8], ['C Demonstration and application', 8]] },
-          { phase: 'course', type: 'ext', short: 'PP', name: 'Production Proposal (외부평가)',
-            durLabel: '분량', dur: '최대 12쪽 + 4,000단어 이내', marks: 24, weight: 30,
-            what: ['기존 희곡 작품 하나를 선택해 나만의 독창적인 연출 콘셉트(Director’s Intention)를 기획합니다.', '무대 디자인, 조명, 음향, 의상, 배우 동선 스케치 등 시각 자료(12쪽 이내)와 영문 해설서(4,000단어 이내)를 제출합니다.'],
-            criteria: [['A Play text in context', 8], ['B Director\'s intention', 8], ['C Staging and production elements', 8]] }
+            criteria: [['A The unfamiliar theatre tradition', 8], ['B Practical exploration of the performance convention', 8], ['C Reflection on learning', 8]] },
+          { phase: 'course', type: 'ia', short: 'PP', name: 'Production Proposal (내부평가)',
+            durLabel: '분량', dur: '최대 12쪽 · 글 4,000단어 이내', marks: 20, weight: 30,
+            what: ['수업에서 다룬 적이 없는 출판 희곡 하나를 골라, 작품 전체를 어떻게 무대에 올릴지 기획합니다.', '무대·조명·음향·의상 디자인과, 작품의 한 장면을 어떻게 연출할지를 글과 그림으로 제안합니다.'],
+            criteria: [['A Ideas and intentions', 8], ['B The proposed design', 4], ['C The proposed staging of one moment of the play', 8]] }
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Production Proposal · 실전 문항 (SL)',
-        commandTerm: 'Design & Justify (연출 의도 및 무대 요소 정당화)',
-        marks: 8,
-        question: '[과제 예시 · Production Proposal]\n헨리크 입센의 희곡 『인형의 집(A Doll\'s House)』 마지막 장면에서 주인공 노라가 문을 닫고 집을 나가는 순간의 심리적 해방과 사회적 고립감을 동시에 표현하기 위한 무대 조명(Lighting) 및 음향(Sound) 연출안을 제안하고, 관객에게 미치는 효과를 서술하시오.',
-        answer: '1. Director\'s intention [2점]\n• 단순한 가정 불화가 아닌, 가부장적 사회 규범으로부터의 주체적 독립과 미지의 세계로 나아가는 두려움을 동시에 시각화한다.\n\n2. 조명 디자인 (Lighting Design) [3점]\n• 집 내부(거실)는 차갑고 인위적인 백색 형광등 조명을 유지해 폐쇄적 공간감을 강조하고, 노라가 여는 현관문 너머 복도에서는 따뜻한 호박색(Amber) 역광(Backlight)이 강하게 쏟아지게 배치하여 노라의 실루엣을 부각한다.\n\n3. 음향 및 공간 효과 (Sound & Staging) [3점]\n• 문이 닫히는 순간 모든 배경 음악을 차단하고 무거운 나무 문이 잠기는 금속성 효과음만을 증폭시킨 뒤 3초간 완전한 정적(Silence)을 유지하여 관객이 노라의 결단의 무게를 체감하도록 유도한다.',
-        tip: '영어연극 과제에서는 "조명을 어둡게 한다" 같은 추상적 표현 대신, 조명의 색온도(Amber/Cold white), 각도(Backlight), 음향의 타이밍을 구체적 연극 용어로 적어야 최고점을 받습니다.'
-      },
-      {
-        levelTag: 'Research Presentation · 실전 과제 (SL)',
-        commandTerm: 'Demonstrate & Analyze (공연 관습 시연 및 분석)',
-        marks: 8,
-        question: '[과제 예시 · Research Presentation]\n이탈리아 전통 희극 코메디아 델라르테(Commedia dell\'arte)의 하인 캐릭터 아를레키노(Arlecchino)의 신체 움직임 관습(Lazzi 및 무게중심 이동)을 조사하고, 이를 15분 영상 발표에서 어떻게 시연·분석할지 구성안을 작성하시오.',
-        answer: '1. 역사적·문화적 맥락 (Context) [3점]\n• 16세기 이탈리아 거리 공연의 특성과 가면(Mask) 착용으로 인해 표정 대신 과장된 신체 언어가 발달한 배경 설명.\n\n2. 핵심 공연 관습 실연 (Physical Demonstration) [3점]\n• 무릎을 굽혀 낮은 무게중심을 유지하고 발끝으로 통통 튀듯 이동하는 아를레키노 특유의 걸음걸이와 곡예적 동작(Lazzi)을 직접 카메라 앞에서 시연.\n\n3. 학습 성찰 (Reflection) [2점]\n• 신체 훈련 과정에서 겪은 균형 잡기의 어려움과, 대사 없이도 캐릭터의 계급과 성격을 전달하는 신체 연기의 힘을 분석.',
-        tip: '발표 화면을 슬라이드만 띄워두고 읽으면 감점됩니다. 반드시 전신이 보이는 구도에서 직접 몸으로 연극 관습을 시연하는 장면이 영상에 포함되어야 합니다.'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 영어연극 SL 선배 사례', title: 'Collaborative Project · 10분 창작극 및 리허설 포트폴리오', desc: '팀원들과 사회 문제를 주제로 10분 분량의 창작극 대본을 직접 쓰고 무대에 올렸습니다. 매주 리허설에서 수정된 동선과 조명 아이디어를 사진과 영문 성찰 일지로 기록해 두어 10쪽 포트폴리오를 수월하게 완성했습니다.' },
         { author: 'IB 4기 영어연극 SL 선배 팁', title: 'Production Proposal 시각화(무대 스케치·무드보드) 전략', desc: '그림 실력이 뛰어나지 않아도 무대 평면도(Floor plan), 조명 색감 팔레트, 의상 레퍼런스 이미지를 깔끔하게 배치하고 모든 디자인 선택을 Director’s intention과 연결해 설명하면 높은 점수를 받습니다.' }
       ],
       checklist: [
-        { id: 'thr-1', title: '3개 과제별 엄격한 분량·시간 제한 준수', desc: 'Collaborative Project 포트폴리오(10쪽 이내), Research Presentation(15분 이내), Production Proposal(12쪽+4,000단어 이내) 상한을 초과하지 마세요.' },
+        { id: 'thr-1', title: '3개 과제별 엄격한 분량·시간 제한 준수', desc: 'Collaborative Project 보고서(10쪽 이내), Research Presentation(15분 이내), Production Proposal(12쪽+4,000단어 이내) 상한을 초과하지 마세요.' },
         { id: 'thr-2', title: '모든 시각·무대 요소에 "왜(Why)"에 대한 연출 근거 연결', desc: '무대 소품, 조명 색깔, 음향 효과가 관객에게 어떤 심리적·주제적 효과를 주는지 명확히 서술하세요.' },
         { id: 'thr-3', title: '출처(Bibliography) 및 시각 자료 인용 표기', desc: 'Production Proposal과 발표 슬라이드에 사용한 모든 참고 이미지와 희곡 판본의 출처를 정확히 명시하세요.' }
       ],
@@ -2453,24 +2327,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1 · 서술형 에세이 (SL/HL 공통)',
-        commandTerm: 'Explain / Discuss (설명하고, 논의하시오)',
-        marks: 25,
-        question: '(a) 정부가 담배와 같은 비가치재(Demerit good)에 간접세를 부과하는 이유를 설명하시오 (Explain). [10점]\n\n(b) 부정적 외부효과를 교정하는 수단으로서 간접세와 규제 중 어느 것이 더 효과적인지 논의하시오 (Discuss). [15점]',
-        answer: '• (a) 모범 구조 [10점]\n1. 정의: 부정적 외부효과(negative externality), 비가치재, 간접세를 정의한다.\n2. 다이어그램: 사적 한계비용(MPC)과 사회적 한계비용(MSC)이 분리된 시장실패 그래프를 그리고 후생손실(welfare loss) 삼각형을 표시한다.\n3. 설명: 간접세가 MPC 곡선을 MSC 수준까지 상방 이동시켜 생산·소비량을 사회적 최적점(Qopt)으로 줄인다는 논리를 전개한다.\n\n• (b) 모범 구조 [15점]\n1. 간접세의 강점: 세수 확보, 가격 신호를 통한 유인 변화, 시장 기능 유지.\n2. 간접세의 한계: 담배의 수요는 가격비탄력적이어서 소비 감소 효과가 작고, 저소득층에 역진적(regressive) 부담이 전가된다.\n3. 규제의 강점과 한계: 판매 금지·광고 규제는 즉각적이지만 집행 비용이 크고 암시장을 유발할 수 있다.\n4. 평가(결론): 수요의 가격탄력성, 집행 역량, 형평성 목표에 따라 달라지며 두 수단의 병행이 현실적이라는 조건부 결론을 제시한다.',
-        tip: '(b)의 Discuss는 양쪽 근거를 쓴 뒤 "어떤 조건에서 어느 쪽이 유효한가"를 밝혀야 평가(Evaluation) 점수를 받습니다. 다이어그램에 축 이름과 균형점 표시가 빠지면 감점됩니다.'
-      },
-      {
-        levelTag: 'Paper 3 · 정책 분석 및 정량 계산 (HL 전용)',
-        commandTerm: 'Calculate / Recommend (계산하고, 정책을 추천하시오)',
-        marks: 8,
-        question: '어떤 국가의 한계소비성향(MPC)이 0.75이고, 정부가 경기 부양을 위해 400억 원의 정부지출 증가를 검토하고 있다.\n\n(a) 케인스 지출승수(Keynesian multiplier)의 값을 구하시오 (Calculate). [2점]\n(b) 이 정책으로 예상되는 총수요의 최종 증가분을 구하시오 (Calculate). [2점]\n(c) 이 국가가 이미 완전고용 산출량에 가깝다는 자료가 주어졌을 때, 해당 정책을 추천할지 판단하고 근거를 서술하시오 (Recommend). [4점]',
-        answer: '• (a) 모범 풀이 [2점]\n승수 k = 1 / (1 - MPC) = 1 / (1 - 0.75) = 1 / 0.25 = 4\n\n• (b) 모범 풀이 [2점]\n총수요 증가분 = 승수 × 최초 지출 증가 = 4 × 400억 원 = 1,600억 원\n\n• (c) 모범 답안 [4점]\n• 판단: 추천하지 않는다.\n• 근거 1: 완전고용 산출량 근처에서는 총공급(AS) 곡선이 급격히 비탄력적이므로, 총수요 증가가 실질 산출 증가보다 물가 상승(수요견인 인플레이션)으로 흡수된다.\n• 근거 2: 정부지출 확대는 재정적자와 국가채무를 키우고, 이자율 상승을 통한 민간투자 구축효과(crowding out)를 유발할 수 있다.\n• 한계 언급: 다만 승수 값은 세금·수입 누출을 반영하지 않은 단순 모형이므로 실제 효과는 이보다 작을 수 있다.',
-        tip: 'Paper 3의 계산 문항은 공식 → 대입 → 단위까지 써야 만점입니다. 마지막 Recommend 문항에서 "추천한다/안 한다"만 쓰고 근거를 자료와 연결하지 않으면 절반 이하만 받습니다.'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 경제 HL 선배 사례', title: '미시·거시·국제 3개 단원 논평 분산 전략', desc: 'IA는 서로 다른 단원에서 3편을 내야 하므로, 학기 진도에 맞춰 미시 → 거시 → 국제 순으로 기사를 미리 수집해 두었습니다. 단어 수 상한이 800단어로 짧은 대신, 다이어그램 작성과 기사 탐색에 가장 많은 시간이 들었습니다.' },
@@ -2538,24 +2394,6 @@ const SUBJECTS = [
         ]
       }
     },
-    eaSamples: [
-      {
-        levelTag: 'Paper 1 · 작문 과제 (SL 250~400단어 / HL 450~600단어)',
-        commandTerm: 'Write a text type appropriate to the audience and purpose (독자와 목적에 맞는 텍스트 유형으로 작성)',
-        marks: 30,
-        question: '[과제 예시 · Theme: Sharing the planet]\n여러분의 학교가 교내 일회용 플라스틱 사용을 전면 금지하는 방안을 검토하고 있습니다. 학생 대표로서 전교 학생을 대상으로 이 방안에 찬성하는 연설문(Speech)을 작성하시오.',
-        answer: '• 평가가 보는 3가지 축\n\n1. Conceptual understanding (6점) — 텍스트 유형의 관습\n• 연설문이므로 청중 호칭("Good morning, everyone"), 자기 소개, 직접적 호소(수사적 질문·명령문), 마무리 구호가 반드시 들어가야 한다.\n• 이메일이나 에세이처럼 쓰면 이 6점을 잃는다.\n\n2. Message (12점) — 내용의 적절성과 전개\n• 주장 → 근거 2~3개(환경 영향, 실현 가능성, 학생의 역할) → 반론 인정 → 행동 촉구의 구조로 전개한다.\n• 과제에 주어진 상황(교내, 전교생 대상)을 구체적으로 반영한다.\n\n3. Language (12점) — 정확성과 다양성\n• 시제 일관성, 주어-동사 일치 같은 기본 문장 성분을 지키되, 관계절·분사구문·접속사로 문장 길이를 변화시킨다.\n• 테마 관련 어휘(single-use, biodegradable, carbon footprint 등)를 정확히 쓴다.\n\n• 서두 예시\n"Good morning, everyone. Every single day, our school throws away hundreds of plastic cups that will outlive all of us in this hall. I am here to ask you for one simple decision..."',
-        tip: '문맥이 통하면 사소한 문법 오류는 크게 감점되지 않지만, 텍스트 유형을 잘못 고르면 Conceptual understanding 6점이 통째로 날아갑니다. 글을 쓰기 전에 "누가 읽는 글인가"를 먼저 적어두세요.'
-      },
-      {
-        levelTag: '개별 구술 (Individual Oral) · SL 사진 / HL 문학 발췌문',
-        commandTerm: 'Describe, interpret and discuss (묘사하고, 해석하고, 토론하시오)',
-        marks: 30,
-        question: '[SL 예시 · Theme: Social organization]\n제시된 사진: 이른 아침 지하철 안에서 승객 대부분이 서로를 보지 않고 각자의 휴대전화를 내려다보고 있는 장면.\n\n과제: 이 사진을 묘사하고, 사진이 학습한 테마와 어떻게 연결되는지 설명한 뒤, 교사와 토론하시오.\n\n[HL 예시]\n학습한 문학 작품에서 주인공이 공동체의 기대와 개인의 선택 사이에서 갈등하는 장면의 발췌문.',
-        answer: '• 3~4분 발표의 권장 구조\n\n1. 묘사 (약 1분)\n• 보이는 것을 구체적으로: 장소, 시간대, 인물의 수와 자세, 시선의 방향.\n• "In the foreground... In the background... What strikes me first is..."\n\n2. 해석 (약 1분 30초)\n• 사진을 테마와 연결: 도시 생활과 개인화된 이동, 공공 공간에서의 익명성.\n• 추측임을 표시하는 표현을 쓴다: "It seems that...", "This may suggest...", "I would assume..."\n\n3. 개인·문화적 연결 (약 1분)\n• 자신의 경험이나 한국 사회의 사례와 비교한다.\n• "In Korea, where I commute by subway every day, I notice..."\n\n4. 토론 대비\n• 교사의 추가 질문("Is this a problem?", "How is it different in your country?")에 답할 수 있도록, 테마별로 의견과 근거 한 쌍씩을 미리 준비한다.\n\n• HL의 경우 1~2단계를 발췌문의 인물·갈등·서술 방식 분석으로 대체한다.',
-        tip: '묘사만 하고 끝내면 메시지 점수가 낮습니다. 반드시 "그래서 이 장면이 무엇을 말하는가"로 넘어가야 하며, 말이 막혔을 때 쓸 연결 표현(Well, let me put it another way...)을 외워두면 상호작용 점수를 지킬 수 있습니다.'
-      }
-    ],
     iaBank: {
       cases: [
         { author: 'IB 4기 영어 B SL 선배 사례', title: '한 달 단위로 쪼갠 개별 구술(IO) 준비 계획', desc: '한 달 전에는 단어와 숙어, 2주 전에는 다른 사람의 예시를 보며 말하기 구조 잡기, 1주 전에는 IO에서 가장 많이 쓰이는 표현 위주로 준비했습니다. 집에서 동생과 프리토킹을 하며 실전 감각을 유지했습니다.' },
@@ -3227,9 +3065,9 @@ const GLOSSARY = [
   { cat: '사회 과목', ko: '핵심 개념', en: 'Key concept', desc: '경제의 9가지 핵심 개념(희소성, 선택, 효율성, 형평성, 경제적 안녕 등). IA 논평마다 하나씩 연결해야 합니다.' },
   { cat: '사회 과목', ko: '서술형 / 자료 분석', en: 'Extended response / Data response', desc: '경제 Paper 1은 서술형 에세이, Paper 2는 자료 분석 문항으로 구성됩니다.' },
 
-  { cat: '예술 과목', ko: '영어연극 내부평가 · CP', en: 'Collaborative Project', desc: '영어연극 SL의 가장 큰 과제(40%). 팀이 10~15분 창작극을 기획·공연하고 포트폴리오를 냅니다.' },
+  { cat: '예술 과목', ko: '영어연극 외부평가 · CP', en: 'Collaborative Project', desc: '영어연극 SL의 가장 큰 과제(40%). 팀이 7~10분 창작극을 만들어 공연하고, 각자 보고서를 냅니다.' },
   { cat: '예술 과목', ko: '영어연극 CP의 출발 소재', en: 'Starting point', desc: 'Collaborative Project의 출발 소재. 작은 요소로 시작해 과정을 거쳐 결과물로 발전시키는 흐름이 중요합니다.' },
-  { cat: '예술 과목', ko: '영어연극 외부평가 · PP', en: 'Production Proposal', desc: '기존 희곡을 골라 자신의 연출 콘셉트를 기획하는 과제. 12쪽·4,000단어 이내입니다.' },
+  { cat: '예술 과목', ko: '영어연극 내부평가 · PP', en: 'Production Proposal', desc: '기존 희곡을 골라 자신의 연출 콘셉트를 기획하는 과제. 12쪽·4,000단어 이내입니다.' },
   { cat: '예술 과목', ko: '영어연극 RP의 핵심 개념', en: 'Performance convention', desc: '특정 연극 전통에서 반복적으로 쓰이는 표현 양식. Research Presentation에서 직접 시연해야 합니다.' }
 ];
 
@@ -3580,12 +3418,11 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 let mainView = 'home';
 let currentRoute = null;
-let innerTab = 'assessment';
-let homeView = 'ALL';
+let innerTab = 'assessment'; // assessment | ea | rq | interview
+let detailPaper = 'ALL';
 let chartMode = 'BOTH';
 let voiceTab = 'oneliner';
 let searchQuery = '';
-let openEaMap = {};
 let iaCheckMap = {};
 try {
   const saved = JSON.parse(localStorage.getItem('ib_ia_checklist_v2') || '{}');
@@ -3653,72 +3490,45 @@ function setTheme(mode) {
 /* ==========================================================================
    HOME VIEW
 ========================================================================== */
-function subjectCardHTML(s, lvl) {
-  const ld = s.levels[lvl];
-  if (!ld) return '';
-  const meta = ld.papers === 0
-    ? '<strong>지필 시험 없음</strong> · 100% 포트폴리오 평가'
-    : '<strong>시험지 ' + ld.papers + '개</strong> · ' + fmtMin(examMin(ld.parts)) + ' · IA ' + weightOf(ld.parts, 'ia') + '%';
-  const ivCount = (INTERVIEWS[lvlKey(s.id, lvl)] || []).length;
+function subjectCardHTML(s) {
   const en = EN_TAUGHT[s.id];
-  return '<button type="button" class="card card-' + lvl.toLowerCase() + (en ? ' card-en-taught' : '') + '" data-route="' + lvlKey(s.id, lvl) + '">' +
-    '<div class="card-head"><span class="card-name">' + esc(s.name) + '</span>' +
-    (en ? '<span class="chip en" title="' + esc(en.note) + '">' + esc(en.since || en.label) + '</span>' : '') +
-    '<span class="chip ' + lvl.toLowerCase() + '">' + lvl + '</span></div>' +
-    '<div class="card-en">' + esc(s.en) + '</div>' +
-    barHTML(ld.parts, false) +
-    '<div class="card-meta">' + meta + '</div>' +
-    '<div class="card-parts">' + sortedParts(ld.parts).map((p) => '<span class="mini ' + p.type + '">' + esc(p.short) + ' ' + p.weight + '%</span>').join('') + '</div>' +
-    '<div class="card-diff-tag">' + esc(s.cardDiff[lvl]) + '</div>' +
-    '<div class="card-go">' + (ivCount ? '인터뷰 ' + ivCount + '건 · ' : '') + '상세 보기 →</div>' +
-    '</button>';
-}
-
-function matchesSearch(obj, extra) {
-  if (!searchQuery) return true;
-  const q = searchQuery.toLowerCase();
-  return (JSON.stringify(obj) + (extra || '')).toLowerCase().includes(q);
+  const row = (lvl) => {
+    const ld = s.levels[lvl];
+    if (!ld) return '';
+    const meta = ld.papers === 0 ? '지필 시험 없음, 과제 3개' : '시험 ' + ld.papers + '개, ' + fmtMin(examMin(ld.parts));
+    return '<button type="button" class="lvrow" data-route="' + lvlKey(s.id, lvl) + '" aria-label="' + esc(s.name + ' ' + lvl + ' 상세 보기. ' + meta) + '">' +
+      '<span class="lv ' + lvl.toLowerCase() + '">' + lvl + '</span><span class="t">' + meta + '</span>' + barHTML(ld.parts, false) + '<span class="chev" aria-hidden="true">›</span></button>';
+  };
+  const nq = bank().filter((q) => q.s === s.id).length;
+  const nr = window.RQ_REAL.filter((r) => r.s === s.id).length + window.RQ_MAKE.filter((r) => r.s === s.id).length;
+  return '<article class="subj g' + GROUP_INFO[s.id].group + '">' +
+    '<div class="subj-head"><h3>' + esc(s.name) + '</h3>' + (en ? '<span class="chip en" title="' + esc(en.note) + '">' + esc(en.since ? en.since + ' 영어' : en.label) + '</span>' : '') + '</div>' +
+    '<div class="subj-en">' + esc(s.en.split(' (')[0]) + '</div>' + row('SL') + row('HL') +
+    '<div class="subj-links"><button type="button" data-exam-go="' + s.id + '">예시 문제 ' + nq + '</button><button type="button" data-rqgo="' + s.id + '">탐구 질문 ' + nr + '</button></div></article>';
 }
 
 function renderHome() {
   const totalIv = Object.keys(INTERVIEWS).reduce((a, k) => a + INTERVIEWS[k].length, 0);
-  $('#stats').innerHTML = [
-    ['SL ' + SUBJECTS.filter((s) => s.levels.SL).length + ' · HL ' + SUBJECTS.filter((s) => s.levels.HL).length, '과목별 SL/HL 평가 구조 수록'],
-    ['45점 만점', '6과목(42점) + Core 보너스(최대 3점)'],
-    ['24점 이상', 'DP 최소 이수 기준 · 과락 없을 때'],
-    [totalIv + '건', '선배 · 선생님 실제 인터뷰 응답']
-  ].map(([b, t]) => '<div class="stat"><b>' + b + '</b><span>' + t + '</span></div>').join('');
-
-  const ivText = (id, lvl) => (INTERVIEWS[lvlKey(id, lvl)] || []).map((i) => i.q + i.a + i.who + i.tag).join(' ');
-  const slList = SUBJECTS.filter((s) => s.levels.SL && matchesSearch(s, ivText(s.id, 'SL')));
-  const hlList = SUBJECTS.filter((s) => s.levels.HL && matchesSearch(s, ivText(s.id, 'HL')));
-  const coreList = CORES.filter((c) => matchesSearch(c, (INTERVIEWS[c.id] || []).map((i) => i.q + i.a).join(' ')));
-
-  $('#sl-wrap').hidden = (homeView === 'HL') || (homeView === 'CORE') || slList.length === 0;
-  $('#hl-wrap').hidden = (homeView === 'SL') || (homeView === 'CORE') || hlList.length === 0;
-  $('#core-wrap').hidden = (homeView === 'SL') || (homeView === 'HL') || coreList.length === 0;
-  $('#noHit').hidden = !(slList.length === 0 && hlList.length === 0 && coreList.length === 0);
-
-  $('#grid-sl').innerHTML = slList.map((s) => subjectCardHTML(s, 'SL')).join('');
-  $('#grid-hl').innerHTML = hlList.map((s) => subjectCardHTML(s, 'HL')).join('');
-
-  $('#core-grid').innerHTML = coreList.map((c) => {
-    const meta = c.id === 'cas'
-      ? '<strong>점수 미반영 (Pass/Fail)</strong> · 미이수 시 디플로마 불합격'
-      : '<strong>지필 시험 없음</strong> · 과제 2개로 A~E 등급';
-    const ivCount = (INTERVIEWS[c.id] || []).length;
-    return '<button type="button" class="card card-core" data-route="' + c.id + '">' +
-      '<div class="card-head"><span class="card-name">' + esc(c.name) + '</span><span class="chip ' + c.chipCls + '">' + esc(c.badge) + '</span></div>' +
-      '<div class="card-en">' + esc(c.en) + '</div>' +
-      barHTML(c.parts, false) +
-      '<div class="card-meta">' + meta + '</div>' +
-      '<div class="card-parts">' + c.parts.map((p) => '<span class="mini ' + p.type + '">' + esc(p.short) + (c.id === 'cas' ? '' : ' ' + p.weight + '%') + '</span>').join('') + '</div>' +
-      '<div class="card-go">' + (ivCount ? '인터뷰 ' + ivCount + '건 · ' : '') + '평가 기준 · 이수 요건 보기 →</div>' +
-      '</button>';
+  $('#homeLead').textContent = '과목별 평가 구조부터 예시 문제, 탐구 질문, 선배와 선생님의 인터뷰 ' + totalIv + '건까지 한곳에 모았습니다.';
+  $('#jumpExam').textContent = '전 과목 Paper 1·2·3, ' + bank().length + '문항';
+  $('#jumpRq').textContent = '실제 사례 ' + window.RQ_REAL.length + '개와 고치는 연습';
+  $('#subjGrid').innerHTML = SUBJECTS.map(subjectCardHTML).join('');
+  $('#coreGrid').innerHTML = CORES.map((c) => {
+    const meta = c.id === 'cas' ? '점수 없음, 이수 필수' : '과제 2개, A~E 등급';
+    const iv = (INTERVIEWS[c.id] || []).length;
+    return '<article class="subj g0"><div class="subj-head"><h3>' + esc(c.name) + '</h3></div><div class="subj-en">' + esc(c.en.split(' (')[0]) + '</div>' +
+      '<button type="button" class="lvrow" style="grid-template-columns:1fr 18px" data-route="' + c.id + '" aria-label="' + esc(c.name) + ' 상세 보기"><span class="t">' + meta + (iv ? ', 인터뷰 ' + iv + '건' : '') + '</span>' +
+      (c.id === 'cas' ? '' : '<span style="grid-column:1">' + barHTML(c.parts, false) + '</span>') + '<span class="chev" style="grid-column:2" aria-hidden="true">›</span></button></article>';
   }).join('');
-
+  renderSearch();
   renderAllCompareTable();
   renderTimeChart();
+}
+function renderSearch() {
+  const on = searchQuery.length > 0;
+  $('#searchResults').hidden = !on;
+  $('#homeMain').hidden = on;
+  if (on) $('#searchResults').innerHTML = searchHTML(searchQuery);
 }
 
 function renderAllCompareTable() {
@@ -3898,18 +3708,10 @@ function parseRoute(route) {
 }
 
 function buildDetailTabs(parsed) {
-  const tabs = [];
-  SUBJECTS.forEach((s) => {
-    ['SL', 'HL'].forEach((lv) => {
-      if (s.levels[lv]) tabs.push({ route: lvlKey(s.id, lv), label: s.name + ' ' + lv, cls: 'tab-' + lv.toLowerCase() });
-    });
-  });
-  CORES.forEach((c) => tabs.push({ route: c.id, label: c.name, cls: 'tab-core' }));
   const active = parsed.kind === 'core' ? parsed.id : lvlKey(parsed.sub.id, parsed.lvl);
-  $('#detailTabsBar').innerHTML = tabs.map((t) =>
-    '<button type="button" class="tab-pill ' + t.cls + '" data-route="' + t.route + '"' + (t.route === active ? ' aria-current="true"' : '') + '>' + esc(t.label) + '</button>').join('');
-  const cur = $('#detailTabsBar').querySelector('[aria-current="true"]');
-  if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const opt = (v, t) => '<option value="' + v + '"' + (v === active ? ' selected' : '') + '>' + esc(t) + '</option>';
+  $('#subjSelect').innerHTML = SUBJECTS.map((s) => ['SL', 'HL'].filter((l) => s.levels[l]).map((l) => opt(lvlKey(s.id, l), s.name + ' ' + l)).join('')).join('') +
+    CORES.map((c) => opt(c.id, c.name)).join('');
 }
 
 function stepHTML(p, n) {
@@ -3964,7 +3766,19 @@ function renderInnerTabContent(sub, lvl) {
     const exam = ld.parts.filter((p) => p.phase === 'exam');
     const scopeBadges = sub.scopeCommon.map((x) => '<span>' + esc(x) + '</span>').join('') +
       (lvl === 'HL' && sub.scopeHLOnly ? sub.scopeHLOnly.map((x) => '<span style="border-color:var(--hl);color:var(--hl);font-weight:700">' + esc(x) + '</span>').join('') : '');
-    return (course.length ? phaseHTML('1단계 · 과정 중 평가', lvl + ' 내부평가 · 제출 과제 (Internal assessment / Coursework)', '수업 기간에 실시하거나 제출', course, 0) : '') +
+    const kpis = [
+      [ld.papers === 0 ? '없음' : ld.papers + '개', '최종 시험지'],
+      [ld.papers === 0 ? '없음' : fmtMin(examMin(ld.parts)), '시험 시간'],
+      [(weightOf(ld.parts, 'exam') + weightOf(ld.parts, 'ext')) + '%', '외부평가'],
+      [weightOf(ld.parts, 'ia') + '%', '내부평가(IA)']
+    ];
+    const top = '<p class="d-sum">' + esc(sub.summary) + '</p>' +
+      '<div class="factline">' + kpis.map(([v, l]) => '<div><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('') + '</div>' +
+      barHTML(ld.parts, true) +
+      '<div class="diff-callout" style="margin-top:14px"><strong>' + lvl + '의 특징</strong>' + esc(sub.diffSummary[lvl]) + '</div>' +
+      (EN_TAUGHT[sub.id] ? '<div class="en-callout"><strong>영어로 배우는 과목</strong>' + esc(EN_TAUGHT[sub.id].note) + '</div>' : '') +
+      (EN_ROTATION_IDS.includes(sub.id) ? '<div class="note-callout"><strong>수업 언어는 기수마다 바뀝니다</strong>' + esc(EN_ROTATION_NOTE) + '</div>' : '');
+    return top + (course.length ? phaseHTML('1단계 · 과정 중 평가', lvl + ' 내부평가 · 제출 과제 (Internal assessment / Coursework)', '수업 기간에 실시하거나 제출', course, 0) : '') +
       (exam.length ? phaseHTML('2단계 · 최종 시험', lvl + ' 외부평가 지필 시험 (External assessment)', '5월 / 11월 공식 시험 세션 (May / November session)', exam, course.length) : '') +
       slHlDiffTableHTML(sub, lvl) +
       (sub.board ? '<section class="phase"><div class="phase-title"><span class="n">상호작용 플래너</span><h3>' + esc(sub.name) + ' ' + lvl + ' 작품 배분 보드</h3><small>중복 금지 규정을 확인하며 작품을 배치해 보세요</small></div><div id="alloc-mount"></div></section>' : '') +
@@ -3972,26 +3786,15 @@ function renderInnerTabContent(sub, lvl) {
       (sub.note ? '<p class="note">' + esc(sub.note) + '</p>' : '');
   }
   if (innerTab === 'ea') {
-    return '<section class="phase"><div class="phase-title"><span class="n">EA 스타일 변형 문항</span><h3>' + esc(sub.name) + ' 예시 문항 &amp; 채점 기준</h3><small>IB 공식 Command Term과 배점 구조를 본떠 구성한 변형 문항입니다</small></div>' +
-      sub.eaSamples.map((ea, idx) => {
-        const key = sub.id + '-ea-' + idx;
-        const isOpen = !!openEaMap[key];
-        return '<article class="ea-card"><div class="ea-head"><div class="ea-badges">' +
-          '<span class="lvl-pill ' + lvl.toLowerCase() + '">' + esc(ea.levelTag) + '</span><span class="cmd-badge">' + esc(ea.commandTerm) + '</span></div>' +
-          '<span class="marks-badge">' + ea.marks + '점 만점</span></div>' +
-          '<div class="ea-prompt">' + esc(ea.question) + '</div>' +
-          '<button type="button" class="ea-toggle-btn" data-ea-key="' + key + '" aria-expanded="' + isOpen + '">' +
-            (isOpen ? '모범 답안 접기 ▲' : '모범 답안 &amp; 채점 기준 펼치기 ▼') + '</button>' +
-          '<div class="ea-solution"' + (isOpen ? '' : ' hidden') + '><h4>모범 답안 및 채점 기준</h4>' +
-          '<div class="ea-answer-body">' + esc(ea.answer) + '</div>' +
-          '<div class="ea-pitfall"><strong>감점 주의 &amp; 고득점 팁:</strong> ' + esc(ea.tip) + '</div></div></article>';
-      }).join('') + '</section>';
+    return '<p class="view-p">문항은 모두 이 가이드북에서 새로 만들었습니다. 실제 시험지는 각 시험지 제목 아래의 IB 공식 공개본에서 볼 수 있습니다.</p>' +
+      paperSeg(sub, lvl, detailPaper) + paperGroupsHTML(sub, lvl, detailPaper);
   }
   if (innerTab === 'interview') {
     return interviewListHTML(INTERVIEWS[lvlKey(sub.id, lvl)], esc(sub.name) + ' ' + lvl + ' 선배 &amp; 담당 선생님 인터뷰', '학예부 기자활동 인터뷰 기록 · 이름은 성만 표기');
   }
   const bank = sub.iaBank;
-  return '<section class="phase"><div class="phase-title"><span class="n">탐구 주제 사례</span><h3>' + esc(sub.name) + ' IA · EE 아이디어</h3><small>거창한 논문보다 일상 속 호기심과 재현 가능한 데이터에서 출발하세요</small></div>' +
+  return RQ_LEVEL_NOTE + rqBlocks(sub.id, 'ALL') +
+    '<section class="phase"><div class="phase-title"><h3>포산고 선배와 선생님의 사례</h3><small>거창한 논문보다 일상 속 호기심과 재현 가능한 데이터에서 출발하세요</small></div>' +
     '<div class="qa-grid">' + bank.cases.map((c) =>
       '<article class="qa-card"><span class="qa-role senior">' + esc(c.author) + '</span><h4>' + esc(c.title) + '</h4><p>' + esc(c.desc) + '</p></article>').join('') + '</div>' +
     '<div class="phase-title" style="margin-top:26px"><span class="n">자가 점검</span><h3>IA 필수 체크리스트 (클릭하면 저장됩니다)</h3></div>' +
@@ -4020,10 +3823,10 @@ function renderDetail(route) {
       (core.id === 'ee' ? eeLanguageHTML() : '') +
       (core.extraType === 'tok-ee' ? tokEeMatrixHTML() : (core.extraType === 'cas-lo' ? casOutcomesHTML() : ''));
     $('#detail-body').innerHTML =
-      '<div class="detail-hero">' +
-        '<div class="d-top-row"><div class="d-head"><h1>' + esc(core.name) + '</h1><span class="chip ' + core.chipCls + '">' + esc(core.badge) + '</span></div></div>' +
-        '<div class="d-en">' + esc(core.en) + '</div><p class="d-sum">' + esc(core.summary) + '</p>' +
-        '<div class="kpis">' + core.kpis.map(([v, l]) => '<div class="kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('') + '</div>' +
+      '<div class="g0">' +
+        '<div class="dhead"><div><h1>' + esc(core.name) + '</h1><p class="d-en">' + esc(core.en) + '</p></div><span class="chip ' + core.chipCls + '">' + esc(core.badge) + '</span></div>' +
+        '<p class="d-sum">' + esc(core.summary) + '</p>' +
+        '<div class="factline">' + core.kpis.map(([v, l]) => '<div><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('') + '</div>' +
         (core.id === 'cas' ? '' : barHTML(core.parts, true)) +
       '</div>' +
       phaseHTML('세부 구성', core.name + ' 평가 과제 및 기준', '지필 시험 없음', core.parts, 0) +
@@ -4035,40 +3838,18 @@ function renderDetail(route) {
     return;
   }
 
-  const sub = parsed.sub, lvl = parsed.lvl, ld = sub.levels[lvl];
-  const otherLvl = lvl === 'SL' ? 'HL' : 'SL';
-  const hasOther = Boolean(sub.levels[otherLvl]);
-  const kpis = [
-    [ld.papers === 0 ? '0개 (과제형)' : ld.papers + '개', '최종 시험지 (' + lvl + ')'],
-    [fmtMin(examMin(ld.parts)), '순수 시험 시간 (' + lvl + ')'],
-    [(weightOf(ld.parts, 'exam') + weightOf(ld.parts, 'ext')) + '%', '외부평가 비중 (External)'],
-    [weightOf(ld.parts, 'ia') + '%', '내부평가 비중 (Internal · IA)']
-  ];
+  const sub = parsed.sub, lvl = parsed.lvl;
   const subTabs = [
-    { id: 'assessment', label: '1. 평가 구조 (Assessment)' },
-    { id: 'ea', label: '2. EA 예시 문제' },
-    { id: 'interview', label: '3. 실제 인터뷰' },
-    { id: 'ia', label: '4. IA · EE 아이디어' }
+    { id: 'assessment', label: '평가 구조' }, { id: 'ea', label: '예시 문제' },
+    { id: 'rq', label: '탐구 질문' }, { id: 'interview', label: '인터뷰' }
   ];
+  const g = 'g' + GROUP_INFO[sub.id].group;
   $('#detail-body').innerHTML =
-    '<div class="detail-hero">' +
-      '<div class="d-top-row"><div class="d-head"><h1>' + esc(sub.name) + ' · ' + lvl + '</h1>' +
-      '<span class="chip ' + lvl.toLowerCase() + '">' + (lvl === 'SL' ? 'SL 표준과정' : 'HL 심화과정') + '</span>' +
-      (EN_TAUGHT[sub.id] ? '<span class="chip en">' + esc(EN_TAUGHT[sub.id].since || EN_TAUGHT[sub.id].label) + '</span>' : '') + '</div>' +
-      (hasOther
-        ? '<button type="button" class="switch-lvl to-' + otherLvl.toLowerCase() + '" data-route="' + lvlKey(sub.id, otherLvl) + '">' + esc(sub.name) + ' ' + otherLvl + '로 전환 →</button>'
-        : '<span style="font-size:13px;color:var(--muted);font-weight:700">' + lvl + ' 단독 개설 교과</span>') +
-      '</div>' +
-      '<div class="d-en">' + esc(sub.en) + '</div><p class="d-sum">' + esc(sub.summary) + '</p>' +
-      (EN_TAUGHT[sub.id] ? '<div class="en-callout"><strong>영어로 배우는 과목</strong>' + esc(EN_TAUGHT[sub.id].note) + '</div>' : '') +
-      (EN_ROTATION_IDS.includes(sub.id) ? '<div class="note-callout"><strong>수업 언어는 기수마다 바뀝니다</strong>' + esc(EN_ROTATION_NOTE) + '</div>' : '') +
-      '<div class="diff-callout ' + lvl.toLowerCase() + '"><strong>' + (lvl === 'SL' ? 'SL(표준과정) 핵심 특징' : 'HL(심화과정) 핵심 특징') + '</strong>' + esc(sub.diffSummary[lvl]) + '</div>' +
-      '<div class="kpis">' + kpis.map(([v, l]) => '<div class="kpi"><b>' + esc(v) + '</b><span>' + esc(l) + '</span></div>').join('') + '</div>' +
-      barHTML(ld.parts, true) +
-      '<div class="inner-tabs" role="tablist" aria-label="과목 상세 하위 탭">' +
+    '<div class="' + g + '"><div class="dhead"><div><h1>' + esc(sub.name) + '</h1><p class="d-en">' + esc(sub.en) + '</p></div>' + lvSwitchHTML(sub, lvl, 'dl') + '</div>' +
+      '<div class="inner-tabs" role="tablist" aria-label="과목 상세">' +
         subTabs.map((t) => '<button type="button" class="inner-tab-btn" role="tab" data-inner-tab="' + t.id + '" aria-selected="' + (innerTab === t.id) + '">' + esc(t.label) + '</button>').join('') +
-      '</div>' +
-    '</div>' + renderInnerTabContent(sub, lvl);
+      '</div><div role="tabpanel">' + renderInnerTabContent(sub, lvl) + '</div></div>';
+  renderMathIn($('#detail-body'));
 
   if (sub.board && innerTab === 'assessment') mountBoard($('#alloc-mount'), lvl);
 }
@@ -4129,12 +3910,14 @@ function renderVoices() {
 /* ==========================================================================
    VIEW SWITCHING
 ========================================================================== */
-function switchMainView(viewName, route) {
+/* 화면을 바꾸고 방문 기록에 남깁니다. 휴대폰의 뒤로 가기로 이전 화면에 돌아갈 수 있습니다. */
+function go(viewName, route) { switchMainView(viewName, route, true); }
+function switchMainView(viewName, route, push) {
   mainView = viewName;
-  document.body.dataset.view = viewName;
+  document.body.dataset.screen = viewName;
   document.querySelectorAll('[data-main-view]').forEach((btn) =>
     btn.setAttribute('aria-current', String(btn.getAttribute('data-main-view') === viewName)));
-  ['home', 'detail', 'score', 'voices', 'combo', 'difficulty', 'glossary', 'tips', 'resources'].forEach((v) => {
+  ['home', 'exam', 'rq', 'detail', 'score', 'voices', 'combo', 'difficulty', 'glossary', 'tips', 'resources'].forEach((v) => {
     const el = $('#view-' + v);
     if (el) el.hidden = viewName !== v;
   });
@@ -4146,6 +3929,8 @@ function switchMainView(viewName, route) {
     if (ex && !ex.dataset.filled) { ex.innerHTML = tokEeMatrixHTML() + casOutcomesHTML(); ex.dataset.filled = '1'; }
     initSimulator();
   }
+  else if (viewName === 'exam') renderExam();
+  else if (viewName === 'rq') renderRQ();
   else if (viewName === 'voices') renderVoices();
   else if (viewName === 'combo') renderCombo();
   else if (viewName === 'difficulty') renderDifficulty();
@@ -4154,21 +3939,39 @@ function switchMainView(viewName, route) {
   else if (viewName === 'resources') renderResources();
 
   const hash = viewName === 'detail' ? '#' + (route || currentRoute) : (viewName === 'home' ? '#' : '#' + viewName);
-  if (location.hash !== hash) history.replaceState(null, '', hash);
+  if ((location.hash || '#') !== hash) {
+    if (push) history.pushState(null, '', hash); else history.replaceState(null, '', hash);
+  }
+  const pill = document.querySelector('.nav-pill[aria-current="true"]');
+  if (pill && pill.offsetParent) pill.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
 document.addEventListener('click', (e) => {
+  if (bankClick(e)) return;
+  if (e.target.closest('#moreBtn')) { $('#moreSheet').showModal(); return; }
+  if (e.target.closest('#moreClose') || e.target === $('#moreSheet')) { $('#moreSheet').close(); return; }
+
   const mainBtn = e.target.closest('[data-main-view]');
-  if (mainBtn) { switchMainView(mainBtn.getAttribute('data-main-view')); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (mainBtn) {
+    if ($('#moreSheet').open) $('#moreSheet').close();
+    const v = mainBtn.getAttribute('data-main-view');
+    if (v === 'home' && searchQuery) { searchQuery = ''; $('#globalSearch').value = ''; }
+    go(v); window.scrollTo(0, 0); return;
+  }
 
   const routeBtn = e.target.closest('[data-route]');
-  if (routeBtn) { innerTab = 'assessment'; switchMainView('detail', routeBtn.getAttribute('data-route')); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (routeBtn) { innerTab = 'assessment'; detailPaper = 'ALL'; go('detail', routeBtn.getAttribute('data-route')); window.scrollTo(0, 0); return; }
+
+  const lvBtn = e.target.closest('[data-dl]');
+  if (lvBtn) { detailPaper = 'ALL'; go('detail', currentRoute.split('-')[0] + '-' + lvBtn.getAttribute('data-dl').toLowerCase()); return; }
 
   const innerBtn = e.target.closest('[data-inner-tab]');
-  if (innerBtn) { innerTab = innerBtn.getAttribute('data-inner-tab'); renderDetail(currentRoute); return; }
-
-  const eaBtn = e.target.closest('[data-ea-key]');
-  if (eaBtn) { const k = eaBtn.getAttribute('data-ea-key'); openEaMap[k] = !openEaMap[k]; renderDetail(currentRoute); return; }
+  if (innerBtn) {
+    innerTab = innerBtn.getAttribute('data-inner-tab'); renderDetail(currentRoute);
+    const bar = document.querySelector('.inner-tabs');
+    if (bar && window.scrollY > bar.offsetTop) window.scrollTo(0, bar.offsetTop - 60);
+    return;
+  }
 
   const chkBtn = e.target.closest('[data-chk-id]');
   if (chkBtn) {
@@ -4176,14 +3979,6 @@ document.addEventListener('click', (e) => {
     iaCheckMap[cid] = !iaCheckMap[cid];
     try { localStorage.setItem('ib_ia_checklist_v2', JSON.stringify(iaCheckMap)); } catch (err) {}
     renderDetail(currentRoute);
-    return;
-  }
-
-  const viewBtn = e.target.closest('[data-view]');
-  if (viewBtn) {
-    homeView = viewBtn.getAttribute('data-view');
-    document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === homeView)));
-    renderHome();
     return;
   }
 
@@ -4215,7 +4010,7 @@ document.addEventListener('click', (e) => {
     comboMsg = ''; saveCombo(); renderCombo(); return;
   }
   if (e.target.closest('#comboClear')) { combo = []; comboMsg = ''; saveCombo(); renderCombo(); return; }
-  if (e.target.closest('#comboToScore')) { switchMainView('score'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (e.target.closest('#comboToScore')) { go('score'); window.scrollTo(0, 0); return; }
 
   const diffBtn = e.target.closest('[data-diff-level]');
   if (diffBtn) {
@@ -4236,6 +4031,7 @@ document.addEventListener('click', (e) => {
 
 document.addEventListener('change', (e) => {
   if (e.target && e.target.id && e.target.id.startsWith('sim-')) updateSimulator();
+  if (e.target && e.target.id === 'subjSelect') { go('detail', e.target.value); window.scrollTo(0, 0); }
 });
 
 /* ==========================================================================
@@ -4849,11 +4645,9 @@ function tokPromptsHTML() {
 ========================================================================== */
 $('#brandHomeBtn').addEventListener('click', () => {
   searchQuery = ''; $('#globalSearch').value = '';
-  switchMainView('home'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  go('home'); window.scrollTo(0, 0);
 });
-$('#backHomeBtn').addEventListener('click', () => {
-  switchMainView('home'); window.scrollTo({ top: 0, behavior: 'smooth' });
-});
+$('#backHomeBtn').addEventListener('click', () => { go('home'); window.scrollTo(0, 0); });
 document.addEventListener('input', (e) => {
   if (e.target && e.target.id === 'promptSearch') {
     promptQuery = e.target.value.trim();
@@ -4867,17 +4661,20 @@ $('#glossSearch').addEventListener('input', (e) => {
 });
 $('#globalSearch').addEventListener('input', (e) => {
   searchQuery = e.target.value.trim();
-  if (mainView !== 'home') switchMainView('home'); else renderHome();
+  if (mainView !== 'home') switchMainView('home'); else renderSearch();
 });
 
+</script>
+<script src="./assets/bank.js"></script>
+<script>
 function bootFromHash() {
   const h = (location.hash || '').replace(/^#/, '');
   if (!h) { switchMainView('home'); return; }
-  if (['score', 'voices', 'combo', 'difficulty', 'glossary', 'tips', 'resources'].includes(h)) { switchMainView(h); return; }
+  if (['exam', 'rq', 'score', 'voices', 'combo', 'difficulty', 'glossary', 'tips', 'resources'].includes(h)) { switchMainView(h); return; }
   if (parseRoute(h)) { switchMainView('detail', h); return; }
   switchMainView('home');
 }
-window.addEventListener('hashchange', bootFromHash);
+window.addEventListener('popstate', bootFromHash);
 
 initTheme();
 bootFromHash();
